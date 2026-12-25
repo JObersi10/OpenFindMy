@@ -65,6 +65,46 @@ has never implemented**, and the partition host itself (`p173-fmipweb.icloud.com
 `p173-` prefix is per-account) is something `pyicloud` learns from that same web login's
 `webservices.findme.url`, with nothing in this capture showing how to discover it any other way.
 
+**A second capture, of the native macOS Find My app's own traffic (Wireshark, TLS not
+decrypted - only hostnames and timing).** The native app talks to **`p173-fmip.icloud.com`** and
+**`p173-fmipmobile.icloud.com`** - not `-fmipweb` - and the partition prefix (`p173`) matches the
+web capture exactly, for the same account. Those connections also open *before* any traffic to
+the `gsp*-ssl.ls.apple.com` hosts this app's own sign-in already talks to for `search-party` -
+suggestive, but not proof on its own, since the capture started partway into an already-running
+Mac with a long-lived session rather than a fresh sign-in.
+
+**What settled it: pulling `FMIPCore.framework` itself out of the local dyld shared cache**
+(`ipsw dyld extract .../dyld_shared_cache_arm64e FMIPCore`, since on current macOS none of these
+private frameworks exist as standalone files on disk) and reading its strings - public interface
+and log-message text only, nothing decompiled or redistributed. It names a **second, older URL
+family the HAR never showed**: `/fmipservice/device/%@/` (the `%@` is the dsid, matching
+`pyicloud`'s *original* device-API shape, distinct from the newer `/fmipservice/client/web/`
+path the browser uses), with its own header set -
+`X-Apple-Command-AuthToken`, `X-Apple-AuthScheme`, `X-Apple-Find-API-Ver`,
+`X-Apple-Realm-Support`, `X-Apple-Show-Other-Devices` - and critically, **no cookie in sight**.
+The class actually driving this is `FMIPAuthKitAuthenticationController`, which pulls an
+**already-signed-in AuthKit account by DSID** (`authKitAccountWithAltDSID:` -
+"empty dsid"/"empty authentication result" are its own log lines, not a login form) rather than
+performing a fresh interactive sign-in each time. A separate "empty password" log line exists
+too, but reads as the *extra* re-auth step Apple's own app asks for before Lost Mode or Erase
+specifically, not the normal path for `playSound`/`refreshClient`.
+
+Put together: the **device-style endpoint** (`/fmipservice/device/<dsid>/...`) looks like it
+authenticates with a **token in a header** (`X-Apple-Command-AuthToken`) drawn from the same
+AuthKit/MobileMe-delegate token family this app already fetches and discards - almost certainly
+`mmeFMIPToken`, given the naming - rather than the cookie the **web-style endpoint**
+(`/fmipservice/client/web/...`) needs. That is a materially better answer than the HAR alone
+gave: it means the "reuse the session we already have" idea is the one actually worth trying
+first, against the *device* URL shape specifically, not the web one `pyicloud`'s newer client
+defaults to.
+
+**The one open question left, now narrow enough to actually test:** does
+`mmeFMIPToken`/`mmeFMIPAppToken` as `X-Apple-Command-AuthToken` (dsid in the path, against
+`p173-fmip.icloud.com` or `p173-fmipmobile.icloud.com`) get a real `refreshClient`-equivalent
+response, or does Apple still reject a token that came from this app's emulated-Mac Anisette
+session rather than a real device's AuthKit account. A single read-only request answers it; no
+guess does.
+
 **The open idea worth checking before building a second login flow**: this app already
 authenticates one invented Mac to Apple for CloudKit/`search-party` (`MacIdentity`,
 `AdiDeviceIdentity`) using the Anisette/GSA flow, and already holds `mmeAuthToken` (presented as
