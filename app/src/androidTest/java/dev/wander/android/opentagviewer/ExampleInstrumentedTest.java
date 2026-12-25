@@ -27,6 +27,6 @@ public class ExampleInstrumentedTest {
         // Debug builds carry an applicationIdSuffix so they can install alongside a real
         // one, so the package name is only the base id in a release build.
         assertEquals(BuildConfig.APPLICATION_ID, appContext.getPackageName());
-        assertTrue(appContext.getPackageName().startsWith("dev.wander.android.opentagviewer"));
+        assertTrue(appContext.getPackageName().startsWith("dev.openfindmy.app"));
     }
 }

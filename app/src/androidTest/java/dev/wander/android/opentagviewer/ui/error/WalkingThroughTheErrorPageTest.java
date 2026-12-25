@@ -119,7 +119,7 @@ public class WalkingThroughTheErrorPageTest {
         // 3. The two questions the report form opens with, already answered on screen. This is
         //    what stops somebody opening their export zip to read a version line out of it.
         onView(withId(R.id.error_report_build))
-                .check(matches(withText(containsString("OpenTagViewer app"))));
+                .check(matches(withText(containsString("OpenFindMy app"))));
         onView(withId(R.id.error_report_imported_from)).check(matches(isDisplayed()));
         TestPace.afterAStep();
 
