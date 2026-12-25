@@ -2850,8 +2850,16 @@ public class MapsActivity extends AppCompatActivity implements IMapProvider.OnMa
             // permission would be a worse experience than not showing it. Re-applied on every
             // redraw rather than once, so a permission grant or revocation while the screen is
             // open is reflected without needing anything else to notice.
+            //
+            // Also hidden for the owner's own devices. AccessorySoundTrigger speaks the Find My
+            // *accessory* sound-trigger protocol (DULT's Sound_Start over BLE), which is what an
+            // AirTag or a third-party tag implements - not what a real iPhone, iPad or Mac
+            // answers to. Owner-connected tag playback (issue #201, docs/owner-connected-tags.md)
+            // is explicitly unsolved, so showing Ring here would spin "Searching nearby over
+            // Bluetooth..." forever with no chance of succeeding, which is worse than not
+            // offering it at all.
             final View ringButtonContainer = v.findViewById(R.id.device_ring_button_container);
-            ringButtonContainer.setVisibility(canRing ? VISIBLE : GONE);
+            ringButtonContainer.setVisibility(canRing && !beacon.isOwnDevice() ? VISIBLE : GONE);
 
             // the title
             TextView deviceNameView = v.findViewById(R.id.device_name);
