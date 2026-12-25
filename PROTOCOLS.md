@@ -98,27 +98,32 @@ gave: it means the "reuse the session we already have" idea is the one actually 
 first, against the *device* URL shape specifically, not the web one `pyicloud`'s newer client
 defaults to.
 
-**The one open question left, now narrow enough to actually test:** does
-`mmeFMIPToken`/`mmeFMIPAppToken` as `X-Apple-Command-AuthToken` (dsid in the path, against
-`p173-fmip.icloud.com` or `p173-fmipmobile.icloud.com`) get a real `refreshClient`-equivalent
-response, or does Apple still reject a token that came from this app's emulated-Mac Anisette
-session rather than a real device's AuthKit account. A single read-only request answers it; no
-guess does.
+**Tested, once, live - `fmipProbe` actually run against a real signed-in session.** Neither
+host returned the clean 401/403 that would have meant "this token is flatly rejected."
+`p173-fmip.icloud.com` answered **404** for both `mmeFMIPToken` and `mmeFMIPAppToken`;
+`p173-fmipmobile.icloud.com` answered **503** for both. That is not a working call and not proof
+the idea is wrong either - a 404 reads as "this exact path/host combination isn't the right one"
+(missing a required header this request didn't send - `X-Apple-AuthScheme`,
+`X-Apple-Find-API-Ver` and `X-Apple-Realm-Support` were all seen in `FMIPCore` but none were
+tried here - or `initClient` wanting a different HTTP verb, or a client-version header the edge
+routes on before it even looks at auth), and a 503 is at least as likely to be Apple's backend
+than a deliberate rejection. **Genuinely inconclusive, not a dead end** - the next person picking
+this up should add those three headers (plausible values unconfirmed - `FMIPCore`'s own strings
+don't show what any of them actually contain) before concluding anything about the token itself.
 
-**The open idea worth checking before building a second login flow**: this app already
+**Still worth checking before concluding a second login flow is required**: this app already
 authenticates one invented Mac to Apple for CloudKit/`search-party` (`MacIdentity`,
 `AdiDeviceIdentity`) using the Anisette/GSA flow, and already holds `mmeAuthToken` (presented as
 HTTP Basic with the numeric `dsid` as username for other services, per
-`docs/findmy-export/02-mobileme-delegate.md` §5.1) and the never-used `mmeFMIPToken`. Whether
-`fmipservice.icloud.com`'s endpoints *also* accept that same Basic-auth scheme - which older
-first-party FMIP clients have historically used, on a different URL shape
-(`fmipservice/device/<dsid>/...` rather than `fmipservice/client/web/...`) - is genuinely
-untested. If they do, this reuses the single sign-in the app already has instead of adding a
-second, separate interactive Apple login with its own 2FA prompt. If they don't, a second login
-is the only path to FMIP at all. The next concrete, low-risk step: a single read-only
-`refreshClient` call from an already-signed-in session, trying `mmeAuthToken` (and separately
-`mmeFMIPToken`) as the Basic-auth password against both URL shapes, logging only the HTTP status
-- no device action, nothing destructive, answers the actual open question before any UI work.
+`docs/findmy-export/02-mobileme-delegate.md` §5.1), separate from the `X-Apple-Command-AuthToken`
+header route tested above. Whether `fmipservice.icloud.com` *also* accepts that same Basic-auth
+scheme - which older first-party FMIP clients have historically used - is still genuinely
+untested; so is adding the three headers named above to the token-header attempt that got the
+404/503. Either would reuse the single sign-in this app already has instead of adding a second,
+separate interactive Apple login with its own 2FA prompt - worth exhausting both before
+concluding that second login is the only path to FMIP at all. `fmipProbe` in `main.py` is
+written and ready for whoever tries the next variant; it is not wired to any button, same as
+before - see its own docstring for why and how to call it.
 
 One hard constraint carries over unchanged from upstream's spec: this only ever works for an
 account the user is signed into. A device's live position lives in the owner's iCloud account

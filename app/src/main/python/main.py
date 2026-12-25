@@ -459,7 +459,7 @@ def fmipProbe(account: AppleAccount) -> str:
                     results[key] = {"skipped": "token not present"}
                     continue
                 try:
-                    resp = await account._http.post(
+                    resp = await account._asyncacc._http.post(
                         url,
                         data=json.dumps({"clientContext": {"fmly": True}}).encode("utf-8"),
                         headers={
