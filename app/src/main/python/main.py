@@ -411,6 +411,74 @@ def loginSync(email: str, password: str, anisetteServerUrl: str,
         return failure
 
 
+def fmipProbe(account: AppleAccount) -> str:
+    """
+    EXPERIMENTAL, temporary, not wired to any button yet - call manually when there is a real
+    signed-in session to test with. See PROTOCOLS.md's FMIP section for the full evidence this
+    is built from (a HAR of icloud.com/find, a Wireshark capture of the native macOS app, and
+    FMIPCore.framework's own strings, extracted from the local dyld shared cache).
+
+    A single read-only request, answering the one open question nothing else could: whether
+    this app's existing session - the mmeFMIPToken already fetched at sign-in and discarded -
+    authenticates against Apple's *device*-style Find My iPhone API
+    (`/fmipservice/device/<dsid>/...`, the one `FMIPAuthKitAuthenticationController` drives with
+    an `X-Apple-Command-AuthToken` header) the same way a real Mac's own AuthKit account does.
+    If it does, device live-location and Ring-via-iCloud need no second Apple sign-in at all -
+    see the *web*-style endpoint's cookie-only auth, which does. If it does not, a 401 here costs
+    nothing: `initClient` changes no state on the account, and a failed request different from a
+    scraper looks exactly like someone's Find My app opening and immediately losing connectivity
+    - which is not a notable shape of request to Apple's edge.
+
+    Tried against both hosts an account's own traffic was observed using
+    (`p173-fmip.icloud.com`, `p173-fmipmobile.icloud.com`) - the partition prefix is per-account,
+    so this only works for the account that happened to test those hosts, and would need
+    discovering properly (or just trying the bare hostname) for anyone else.
+
+    :return: JSON with one entry per (host, token) pair tried - the HTTP status if a response
+        came back, or the exception text if the request itself failed. Never raises.
+    """
+    try:
+        dsid = account.dsid
+        tokens = account.service_tokens
+    except Exception:
+        return json.dumps({"ok": False, "error": traceback.format_exc()})
+
+    candidate_tokens = {
+        "mmeFMIPToken": tokens.get("mmeFMIPToken"),
+        "mmeFMIPAppToken": tokens.get("mmeFMIPAppToken"),
+    }
+    hosts = ("p173-fmip.icloud.com", "p173-fmipmobile.icloud.com")
+
+    async def _probe() -> dict:
+        results = {}
+        for host in hosts:
+            url = f"https://{host}/fmipservice/device/{dsid}/initClient"
+            for token_name, token_value in candidate_tokens.items():
+                key = f"{host} / {token_name}"
+                if not token_value:
+                    results[key] = {"skipped": "token not present"}
+                    continue
+                try:
+                    resp = await account._http.post(
+                        url,
+                        data=json.dumps({"clientContext": {"fmly": True}}).encode("utf-8"),
+                        headers={
+                            "X-Apple-Command-AuthToken": token_value,
+                            "Content-Type": "application/json",
+                        },
+                    )
+                    results[key] = {"status": resp.status_code}
+                except Exception as e:
+                    results[key] = {"error": str(e)}
+        return results
+
+    try:
+        results = account._evt_loop.run_until_complete(_probe())
+        return json.dumps({"ok": True, "results": results})
+    except Exception:
+        return json.dumps({"ok": False, "error": traceback.format_exc()})
+
+
 def exportToString(account: AppleAccount) -> str:
     """
     Replaces the old account.export() pattern. In FindMy 0.9.x, AppleAccount uses to_json/from_json.
