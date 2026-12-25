@@ -314,9 +314,25 @@ public final class PythonAuthService {
             }
 
             Log.i(TAG, "Account restore returned from Python");
+
+            // TEMPORARY, one-shot, manually triggered tonight - not meant to survive this
+            // session. See main.py's fmipProbe and PROTOCOLS.md's FMIP section.
+            if (FMIP_PROBE_RAN.compareAndSet(false, true)) {
+                try {
+                    var probeResult = module.callAttr("fmipProbe", new Kwarg("account", returned));
+                    Log.i(TAG, "[fmip-probe] " + probeResult);
+                } catch (Exception e) {
+                    Log.w(TAG, "[fmip-probe] failed", e);
+                }
+            }
+
             return new PythonAppleAccount(returned);
         }).subscribeOn(Schedulers.io());
     }
+
+    // TEMPORARY - see the fmipProbe call above, which this guards.
+    private static final java.util.concurrent.atomic.AtomicBoolean FMIP_PROBE_RAN =
+            new java.util.concurrent.atomic.AtomicBoolean(false);
 
     public enum LOGIN_STATE {
         LOGGED_OUT(0),

@@ -449,27 +449,43 @@ def fmipProbe(account: AppleAccount) -> str:
     }
     hosts = ("p173-fmip.icloud.com", "p173-fmipmobile.icloud.com")
 
+    # Round 2: FMIPCore's strings name these three headers but never show a literal value for
+    # any of them (not a string constant anywhere in the binary - likely built from an enum or
+    # a version number at runtime). These are guesses, not evidence, tried as one extra header
+    # set alongside the bare one from round 1 so a status change between the two at least shows
+    # whether headers are the missing piece at all.
+    extra_header_sets = {
+        "no-extra-headers": {},
+        "guessed-extra-headers": {
+            "X-Apple-AuthScheme": "Mobileme",
+            "X-Apple-Find-API-Ver": "3.0",
+            "X-Apple-Realm-Support": "1",
+        },
+    }
+
     async def _probe() -> dict:
         results = {}
         for host in hosts:
             url = f"https://{host}/fmipservice/device/{dsid}/initClient"
             for token_name, token_value in candidate_tokens.items():
-                key = f"{host} / {token_name}"
                 if not token_value:
-                    results[key] = {"skipped": "token not present"}
+                    results[f"{host} / {token_name}"] = {"skipped": "token not present"}
                     continue
-                try:
-                    resp = await account._asyncacc._http.post(
-                        url,
-                        data=json.dumps({"clientContext": {"fmly": True}}).encode("utf-8"),
-                        headers={
-                            "X-Apple-Command-AuthToken": token_value,
-                            "Content-Type": "application/json",
-                        },
-                    )
-                    results[key] = {"status": resp.status_code}
-                except Exception as e:
-                    results[key] = {"error": str(e)}
+                for header_set_name, extra_headers in extra_header_sets.items():
+                    key = f"{host} / {token_name} / {header_set_name}"
+                    try:
+                        resp = await account._asyncacc._http.post(
+                            url,
+                            data=json.dumps({"clientContext": {"fmly": True}}).encode("utf-8"),
+                            headers={
+                                "X-Apple-Command-AuthToken": token_value,
+                                "Content-Type": "application/json",
+                                **extra_headers,
+                            },
+                        )
+                        results[key] = {"status": resp.status_code}
+                    except Exception as e:
+                        results[key] = {"error": str(e)}
         return results
 
     try:
@@ -516,6 +532,14 @@ def exportToString(account: AppleAccount) -> str:
                       f"{sorted(raw_service_data.keys())}")
         except Exception:
             print(f"[fmip-diagnostic] failed to inspect login state: {traceback.format_exc()}")
+
+        # TEMPORARY, one-shot, manually triggered tonight - not meant to survive this session.
+        # exportToString is the fresh-sign-in path; fmipProbe also has a separate trigger on
+        # the restore path in PythonAuthService.restoreAccount. See PROTOCOLS.md's FMIP section.
+        try:
+            print(f"[fmip-probe] {fmipProbe(account)}")
+        except Exception:
+            print(f"[fmip-probe] failed: {traceback.format_exc()}")
 
     return json.dumps(account.to_json())
 
