@@ -31,14 +31,17 @@ import lombok.Value;
  */
 public final class UpdateCheck {
 
+    // Points at this fork's own repo rather than upstream's - a fork that left this pointed at
+    // parawanderer/OpenTagViewer would tell its users a new version is out whenever upstream
+    // tags one, not when this fork does, and send them to a release that isn't this app at all.
     public static final String RELEASES_URL =
-            "https://api.github.com/repos/parawanderer/OpenTagViewer/releases?per_page=30";
+            "https://api.github.com/repos/JObersi10/OpenFindMy/releases?per_page=30";
 
     /**
      * The only pages this will ever send somebody to. The URL comes from GitHub's answer, and
      * an answer is not something to open in a browser unchecked.
      */
-    static final String RELEASE_PAGES = "https://github.com/parawanderer/OpenTagViewer/releases/";
+    static final String RELEASE_PAGES = "https://github.com/JObersi10/OpenFindMy/releases/";
 
     private static final Pattern APP_TAG = Pattern.compile("^android-app-v(\\d+(?:\\.\\d+)*)$");
     private static final Pattern VERSION = Pattern.compile("^(\\d+(?:\\.\\d+)*)");

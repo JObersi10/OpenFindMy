@@ -191,7 +191,7 @@
     <string name="icloud_found_x_tags">Apple 계정에서 태그 %1$d개를 찾았습니다</string>
     <string name="icloud_x_were_not_tags">이 계정의 다른 %1$d개 항목에는 위치 키가 없어 아무것도 찾을 수 없습니다.</string>
     <string name="settings_icloud_switch">Apple 계정에서 내 태그 읽기</string>
-    <string name="settings_icloud_switch_summary">끄면 태그 목록 읽기를 중단합니다. Apple 기기 목록에서 OpenTagViewer가 제거되지는 않습니다. 그것은 Apple 설정에서 직접 하셔야 합니다.</string>
+    <string name="settings_icloud_switch_summary">끄면 태그 목록 읽기를 중단합니다. Apple 기기 목록에서 OpenFindMy가 제거되지는 않습니다. 그것은 Apple 설정에서 직접 하셔야 합니다.</string>
     <string name="icloud_results_title">Apple 계정에 있는 항목</string>
     <string name="icloud_unlock_action">잠금 해제</string>
     <string name="icloud_results_done">완료</string>

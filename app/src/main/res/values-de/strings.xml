@@ -191,7 +191,7 @@ Ihre Tags und deren Standortverlauf bleiben auf diesem Telefon – es ist nichts
     <string name="icloud_found_x_tags">%1$d Tags in deinem Apple-Konto gefunden</string>
     <string name="icloud_x_were_not_tags">%1$d weitere Einträge in diesem Konto haben keinen Ortungsschlüssel und können daher nicht gefunden werden.</string>
     <string name="settings_icloud_switch">Meine Tags aus meinem Apple-Konto lesen</string>
-    <string name="settings_icloud_switch_summary">Wenn du dies deaktivierst, wird deine Tag-Liste nicht mehr gelesen. OpenTagViewer wird dadurch nicht aus deiner Apple-Geräteliste entfernt — das musst du in den Einstellungen von Apple selbst tun.</string>
+    <string name="settings_icloud_switch_summary">Wenn du dies deaktivierst, wird deine Tag-Liste nicht mehr gelesen. OpenFindMy wird dadurch nicht aus deiner Apple-Geräteliste entfernt — das musst du in den Einstellungen von Apple selbst tun.</string>
     <string name="icloud_results_title">Was in deinem Apple-Konto ist</string>
     <string name="icloud_unlock_action">Entsperren</string>
     <string name="icloud_results_done">Fertig</string>

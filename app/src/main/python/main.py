@@ -2294,7 +2294,7 @@ def buildExportBundle(
         `namingRecordPlist`, each an XML plist as the app stores it, and optionally
         `alignmentPlist`. The naming record is **not** optional: the importer inner-joins the two
         and silently drops an accessory it cannot pair with one.
-    :param via: `OpenTagViewer.android:<versionName>`. Passed from Java rather than built here,
+    :param via: `OpenFindMy.android:<versionName>`. Passed from Java rather than built here,
         because `build_export` refuses to invent it and the version lives in `BuildConfig`.
     :param sourceUser: What the recipient sees as "exported by". A label, never an Apple ID.
     :param exportedAtMs: Milliseconds since the epoch, passed rather than read from the clock.

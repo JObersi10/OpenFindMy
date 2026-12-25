@@ -191,7 +191,7 @@
     <string name="icloud_found_x_tags">Apple アカウントで %1$d 個のタグが見つかりました</string>
     <string name="icloud_x_were_not_tags">このアカウントの他の %1$d 件には位置情報の鍵がなく、何も見つけられません。</string>
     <string name="settings_icloud_switch">Apple アカウントからタグを読み取る</string>
-    <string name="settings_icloud_switch_summary">オフにするとタグ一覧の読み取りを停止します。Apple のデバイス一覧から OpenTagViewer が削除されるわけではありません。それは Apple の設定でご自身で行ってください。</string>
+    <string name="settings_icloud_switch_summary">オフにするとタグ一覧の読み取りを停止します。Apple のデバイス一覧から OpenFindMy が削除されるわけではありません。それは Apple の設定でご自身で行ってください。</string>
     <string name="icloud_results_title">Apple アカウントの内容</string>
     <string name="icloud_unlock_action">ロック解除</string>
     <string name="icloud_results_done">完了</string>

@@ -498,13 +498,13 @@ public class MyDevicesListActivity extends AppCompatActivity {
      */
     private static String exportedByLabel() {
         return Build.MODEL == null || Build.MODEL.isBlank()
-                ? "OpenTagViewer for Android"
-                : "OpenTagViewer on " + Build.MODEL;
+                ? "OpenFindMy for Android"
+                : "OpenFindMy on " + Build.MODEL;
     }
 
     /** Dated, so exporting twice does not ask about overwriting. */
     private String suggestedBundleName() {
-        return "opentagviewer-tags-"
+        return "openfindmy-tags-"
                 + DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneId.systemDefault())
                         .format(Instant.now())
                 + ".zip";
@@ -546,7 +546,7 @@ public class MyDevicesListActivity extends AppCompatActivity {
                         return TagExporter.writeTo(
                                 out,
                                 pairings,
-                                "OpenTagViewer.android:" + BuildConfig.VERSION_NAME,
+                                "OpenFindMy.android:" + BuildConfig.VERSION_NAME,
                                 exportedByLabel(),
                                 System.currentTimeMillis());
                     }

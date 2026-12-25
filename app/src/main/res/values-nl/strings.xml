@@ -191,7 +191,7 @@ Je tags en hun locatiegeschiedenis blijven op deze telefoon staan — er is niet
     <string name="icloud_found_x_tags">%1$d tags gevonden in je Apple-account</string>
     <string name="icloud_x_were_not_tags">%1$d andere items in dit account hebben geen locatiesleutel, dus niets kan ze vinden.</string>
     <string name="settings_icloud_switch">Mijn tags uit mijn Apple-account lezen</string>
-    <string name="settings_icloud_switch_summary">Dit uitzetten stopt het lezen van je taglijst. Het verwijdert OpenTagViewer niet uit je Apple-apparaatlijst — dat doe je zelf in de instellingen van Apple.</string>
+    <string name="settings_icloud_switch_summary">Dit uitzetten stopt het lezen van je taglijst. Het verwijdert OpenFindMy niet uit je Apple-apparaatlijst — dat doe je zelf in de instellingen van Apple.</string>
     <string name="icloud_results_title">Wat er in je Apple-account staat</string>
     <string name="icloud_unlock_action">Ontgrendelen</string>
     <string name="icloud_results_done">Klaar</string>
