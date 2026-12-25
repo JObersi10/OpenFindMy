@@ -256,7 +256,7 @@
     <string name="two_factor_again_sign_out">대신 로그아웃</string>
     <string name="two_factor_again_wrong_code">코드가 거부되었습니다. %1$d회 남았습니다.</string>
     <string name="two_factor_again_giving_up">코드가 거부되었습니다. 로그아웃합니다. 다시 로그인해야 합니다.</string>
-    <string name="icloud_offer_title">iCloud에서 태그를 불러올까요?</string>
+    <string name="icloud_offer_title">iCloud에서 기기와 태그를 불러올까요?</string>
     <string name="icloud_offer_message">이 앱은 Apple 계정에 연결해 태그를 직접 불러올 수 있습니다. 새 태그가 저절로 나타나고, 이름을 바꾸면 계정에도 반영되며, Mac에서 zip을 내보낼 필요가 없습니다.
 
 지금 설정하거나, 나중에 설정에서 언제든 설정할 수 있습니다.</string>
@@ -449,7 +449,7 @@ Apple이 요청을 거부한 것뿐이라면 잠시 기다렸다가 다시 시�
     <string name="icloud_link_connect_button">iCloud에서 태그 연결</string>
     <string name="icloud_link_check_button">새 태그 확인</string>
     <string name="onboarding_step">%2$d단계 중 %1$d단계</string>
-    <string name="onboarding_tags_title">태그 가져오기</string>
+    <string name="onboarding_tags_title">기기와 태그 가져오기</string>
     <string name="onboarding_tags_body">iCloud 계정에서 태그를 읽어 옵니다. 나중에 지도 메뉴에서 내보내기 도구의 파일을 가져올 수도 있습니다.</string>
     <string name="onboarding_later">나중에</string>
     <string name="onboarding_nearby_title">근처의 태그</string>

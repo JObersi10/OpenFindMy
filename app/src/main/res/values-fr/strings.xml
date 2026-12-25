@@ -257,7 +257,7 @@ Vous pourrez réassocier votre compte plus tard. Le code de votre appareil Apple
     <string name="two_factor_again_sign_out">Se déconnecter plutôt</string>
     <string name="two_factor_again_wrong_code">Ce code a été refusé. Il reste %1$d tentatives.</string>
     <string name="two_factor_again_giving_up">Ce code a été refusé. Déconnexion : vous devrez vous reconnecter.</string>
-    <string name="icloud_offer_title">Lire vos balises depuis iCloud ?</string>
+    <string name="icloud_offer_title">Lire vos appareils et balises depuis iCloud ?</string>
     <string name="icloud_offer_message">Cette app peut se connecter à votre compte Apple et y lire vos balises directement. Les nouvelles balises apparaissent d’elles-mêmes, un changement de nom est réenregistré, et il n’y a plus d’archive zip à exporter depuis un Mac.
 
 Vous pouvez configurer cela maintenant, ou à tout moment depuis les réglages.</string>
@@ -449,7 +449,7 @@ Si Apple a simplement refusé la requête, il vaut mieux attendre et réessayer.
     <string name="icloud_link_connect_button">Connecter les balises depuis iCloud</string>
     <string name="icloud_link_check_button">Chercher de nouvelles balises</string>
     <string name="onboarding_step">Étape %1$d sur %2$d</string>
-    <string name="onboarding_tags_title">Récupérez vos balises</string>
+    <string name="onboarding_tags_title">Récupérez vos appareils et balises</string>
     <string name="onboarding_tags_body">Lisez vos balises depuis votre compte iCloud. Vous pourrez aussi importer plus tard un fichier de l\'exportateur, depuis le menu de la carte.</string>
     <string name="onboarding_later">Plus tard</string>
     <string name="onboarding_nearby_title">Balises à proximité</string>

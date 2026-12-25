@@ -256,7 +256,7 @@
     <string name="two_factor_again_sign_out">Выйти из аккаунта</string>
     <string name="two_factor_again_wrong_code">Код не принят. Осталось попыток: %1$d.</string>
     <string name="two_factor_again_giving_up">Код не принят. Выполняется выход — потребуется войти снова.</string>
-    <string name="icloud_offer_title">Читать метки из iCloud?</string>
+    <string name="icloud_offer_title">Читать ваши устройства и метки из iCloud?</string>
     <string name="icloud_offer_message">Приложение может подключиться к вашей учётной записи Apple и читать метки прямо из неё. Новые метки появляются сами, переименование сохраняется обратно, и не нужно экспортировать zip-архив на Mac.
 
 Можно настроить сейчас или в любой момент позже в настройках.</string>
@@ -449,7 +449,7 @@
     <string name="icloud_link_connect_button">Подключить метки из iCloud</string>
     <string name="icloud_link_check_button">Проверить новые метки</string>
     <string name="onboarding_step">Шаг %1$d из %2$d</string>
-    <string name="onboarding_tags_title">Получите свои метки</string>
+    <string name="onboarding_tags_title">Получите свои устройства и метки</string>
     <string name="onboarding_tags_body">Загрузите метки из аккаунта iCloud. Позже можно также импортировать файл экспортёра через меню карты.</string>
     <string name="onboarding_later">Позже</string>
     <string name="onboarding_nearby_title">Метки рядом</string>
