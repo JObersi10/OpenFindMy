@@ -246,8 +246,8 @@
     <string name="log_file_has_been_exported_successfully">日志文件已导出</string>
     <string name="failed_to_export_log_file">无法导出日志文件</string>
     <string name="show_apple_devices">显示我的 Apple 设备</string>
-    <string name="show_apple_devices_explainer">你的 iPhone、iPad 和 Mac 在这里只能通过“查找”网络定位，方式与 AirTag 相同。因此它们更新得很少，而且时间不可预测；苹果自家的应用则读取设备自己上报给 iCloud 的位置。由于这种覆盖从根本上并不完整，此项默认关闭。关闭期间，这些设备既不显示也不会被查询。</string>
-    <string name="show_apple_devices_help_link">参与实现完整支持 →</string>
+    <string name="show_apple_devices_explainer">默认开启：此应用专为定位你自己的 iPhone、iPad 和 Mac 而设计。目前它们只能通过“查找”网络在这里定位，与 AirTag 的方式相同，因此更新频率低且不可预测——这与 Apple 自己的应用不同，后者直接读取设备上报给 iCloud 的位置。关闭此选项可隐藏这些设备并停止搜索它们，仅保留标签和配件。</string>
+    <string name="show_apple_devices_help_link">帮助构建完整的实时定位支持 →</string>
     <string name="no_app_to_open_a_link_with">此手机上没有可以打开网页链接的应用</string>
     <string name="reorder_tag">拖动以重新排序</string>
     <string name="move_to_top">移到顶部</string>

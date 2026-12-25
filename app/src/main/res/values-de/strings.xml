@@ -246,8 +246,8 @@ Du kannst sie später wieder verknüpfen. Dafür brauchst du den Gerätecode dei
     <string name="log_file_has_been_exported_successfully">Protokolldatei wurde exportiert</string>
     <string name="failed_to_export_log_file">Protokolldatei konnte nicht exportiert werden</string>
     <string name="show_apple_devices">Meine Apple-Geräte anzeigen</string>
-    <string name="show_apple_devices_explainer">Deine iPhones, iPads und Macs lassen sich hier nur über das Wo-ist-Netzwerk orten, genau wie ein AirTag. Sie werden daher selten und unvorhersehbar aktualisiert – anders als in Apples eigener App, die die Position ausliest, die ein Gerät selbst an iCloud meldet. Standardmäßig aus, weil diese Abdeckung grundsätzlich unvollständig ist. Solange die Option aus ist, werden diese Geräte weder angezeigt noch gesucht.</string>
-    <string name="show_apple_devices_help_link">Hilf mit, volle Unterstützung zu bauen →</string>
+    <string name="show_apple_devices_explainer">Standardmäßig aktiviert: Diese App ist darauf ausgelegt, deine eigenen iPhones, iPads und Macs zu orten. Derzeit können sie hier nur über das Wo ist?-Netzwerk geortet werden, genau wie ein AirTag, weshalb sie selten und unvorhersehbar aktualisiert werden – anders als Apples eigene App, die die Position direkt von iCloud abruft. Schalte dies aus, um sie auszublenden und die Suche nach ihnen zu beenden; es bleiben dann nur Tags und Zubehör übrig.</string>
+    <string name="show_apple_devices_help_link">Hilf mit, vollständige Live-Standort-Unterstützung aufzubauen →</string>
     <string name="no_app_to_open_a_link_with">Keine App auf diesem Telefon kann einen Weblink öffnen</string>
     <string name="reorder_tag">Zum Umsortieren ziehen</string>
     <string name="move_to_top">Nach oben verschieben</string>

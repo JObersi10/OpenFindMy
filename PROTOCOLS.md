@@ -1,0 +1,112 @@
+# Protocols and networks
+
+OpenFindMy is a fork of [OpenTagViewer](https://github.com/wanderdev0/OpenTagViewer). Upstream
+is built around *tags*: AirTags and other things that show up under "Items" in Apple's Find My
+app. This fork keeps that working exactly as upstream built it, but treats it as the secondary
+feature. The primary one is *devices* — your own iPhones, iPads, Macs, Watches and AirPods —
+and, more broadly, any other "Find My"-style network, not just Apple's.
+
+This document is the map of where that stands: what already works, what's half-working and
+why, and what else could realistically be added.
+
+## Where this fork stands today
+
+### Apple Find My network (AirTags, accessories, AirPods) — ✅ works, unchanged from upstream
+
+This is the `search-party` protocol: a tag broadcasts a rotating public key over Bluetooth LE,
+any nearby iPhone overhears it and uploads an encrypted location report, and anyone holding the
+tag's private key (from an export, or read from iCloud as the account owner) can decrypt that
+report. [FindMy.py](https://github.com/malmeloo/FindMy.py) implements this, this app wraps it.
+Nothing about re-centering the app on devices changes this path — it's the most mature part of
+the codebase and it stays exactly as it is.
+
+### Your own iPhone, iPad, Mac — ⚠️ shown by default here, but not yet the real thing
+
+Devices sit in the same Find My "Items" list as tags and carry the same kind of key material,
+so FindMy.py locates them the *same way* it locates an AirTag — by reading the same crowd-sourced
+beacon reports. This fork turns that on by default (`UserSettings.shouldShowAppleDevices()`,
+previously off by default upstream), because unlike upstream, devices are the point here.
+
+But turning the setting on doesn't fix the underlying gap, which upstream
+[documented in #131](https://github.com/wanderdev0/OpenTagViewer/issues/131): a phone has a
+network connection and reports its own position to iCloud continuously. Apple's own Find My app
+reads *that*. The crowd-sourced beacon path still exists for a device, but it only produces a
+report when the device is broadcasting *and* a stranger's phone walks past — which for something
+sitting in your own pocket, connected to your own network, is rare and arbitrary. So a device
+shown here can update hours late, or not at all, while Apple's app has it live.
+
+The real fix is speaking the **Find My iPhone (FMIP)** service — a different Apple service from
+`search-party`. The tokens for it are already fetched on every sign-in and sit unused
+(`mmeFMIPToken`, `mmeFMIPAppToken`, `mmeFMIPSiriToken` — see upstream
+`docs/findmy-export/02-mobileme-delegate.md` §5). What's *not* established anywhere is the
+endpoint itself: its request shape, which token variant it wants, whether it shares the
+Anisette/device-identity headers the rest of the app already sends, and — because this is a
+service that can make someone's phone play a sound — what the rate limits are before anything
+calls it for real. That's genuine reverse-engineering work, not a wiring job, and it's the
+single highest-value thing this fork could do. Tracked here as the top priority; not yet
+implemented because getting it wrong risks the account, not just a blank screen.
+
+One hard constraint carries over unchanged from upstream's spec: this only ever works for an
+account the user is signed into. A device's live position lives in the owner's iCloud account
+and isn't derivable from exported key material at all, so an exported `.zip` can never carry a
+usable device — only tags and accessories can be handed to someone else that way, same as today.
+
+### Google Find Hub — 🧪 experimental, present upstream
+
+Already in the tree (`gradle` module for Find Hub routing, settings screen, HTTP client).
+Needs a self-hosted companion service today; an on-device-only implementation is tracked
+upstream as issue #257. Worth promoting alongside Apple devices in this fork's UI once it's
+past experimental, since it's the other real "find your own device" network already wired in.
+
+## Other networks worth adding
+
+None of these share anything cryptographic or architectural with Apple's Find My network — each
+is its own closed service with its own auth. Rough feasibility, closest prior art:
+
+| Network | What it is | Feasibility | Notes |
+|---|---|---|---|
+| **Samsung Find / SmartThings Find** | Galaxy's Find My equivalent — phones, tablets, Watches, Buds, SmartTags | Hard | Samsung-account OAuth + device attestation, similar shape to the Apple FMIP problem above but with less public prior art. No mature reverse-engineered library known. |
+| **Tile network** | Tile's own tracker network | Medium | [`pytile`](https://github.com/bachya/pytile) is a maintained reverse-engineered Python client (login, location, ring). Since the app already embeds Python via Chaquopy for FindMy.py, a Tile source following the same pattern is the most tractable addition on this list. |
+| **Chipolo (non-Find My models)** | Chipolo's own app/cloud, separate from their Find My-compatible line (which already works today, see above) | Low priority | Small user base for the non-Find-My models specifically; no public API docs found. |
+| **Pebblebee (own network)** | Same split as Chipolo — Pebblebee sells both Find My-compatible tags (work today) and tags on their own app/network | Low priority | Same reasoning as Chipolo; check before assuming which model a user has. |
+| **Life360** | Continuous family/circle location sharing, not a beacon network | Different category | Unofficial APIs exist (several `life360` client libraries). Would be a "circles" layer alongside devices and tags, not a tag type — worth a separate design, not a drop-in. |
+| **Eufy Security trackers** | Eufy's own tracker line | Unresearched | No public API found yet; flag for follow-up if there's user demand. |
+
+Samsung and Tile are the two with real user bases and are the natural next targets after Apple
+device live-location; the rest are listed so they're not silently forgotten, not because they're
+queued next.
+
+## Stretch idea: finding your own device locally, without iCloud at all
+
+Rather than always round-tripping through iCloud (crowd-sourced beacon reports *or*, eventually,
+the FMIP service above), there's a third option worth a feasibility spike later: have *this
+phone* do the Bluetooth listening itself, locally, for your *own* other devices.
+
+Two real mechanisms exist in Apple's ecosystem, and they're not interchangeable:
+
+- **Precision Finding (U1/UWB ranging)** — the "get warmer" arrows-and-distance view iPhone
+  gives you for a nearby AirTag. This is Apple-private U1 chip-to-chip ranging; there's no public
+  API and no path to it from an Android phone talking to Apple hardware. Not feasible.
+- **Offline-finding BLE broadcasts** — when an iPhone, iPad or Mac loses its network connection
+  (airplane mode, dead battery reserve, genuinely lost) it starts broadcasting the *same kind* of
+  rotating-key Find My beacon an AirTag always broadcasts. That's the only reason such a device
+  shows up in this app at all — some stranger's phone already did the crowd-sourced part. There's
+  nothing stopping *this app itself* from scanning for that broadcast directly over Android BLE
+  and matching it against key material it already holds, entirely offline — it's the same
+  decoding math FindMy.py already uses to read a server-side report, just applied to a locally
+  observed advertisement instead. No iCloud round-trip, no rate limit, no lag.
+
+  The catch is when this actually fires: a device only broadcasts this way while *disconnected*
+  from the network, which day-to-day isn't true of a phone in your pocket. So it's a genuinely
+  different, narrower use case from the FMIP work above (lost/dead/airplane-mode device, found by
+  walking near it with this app open) rather than a replacement for it — but it would be the
+  first case in this app where *your own phone* does the finding, not a stranger's.
+
+Upstream's open hardware questions (`docs/owner-connected-tags.md`, issues
+[#201](https://github.com/wanderdev0/OpenTagViewer/issues/201) "playing a sound on a tag that is
+still near its owner" and [#166](https://github.com/wanderdev0/OpenTagViewer/issues/166)
+"registering an AirTag without an iPhone or iPad", both labelled `@hardware`) are adjacent but
+not the same problem — they're about *writing* to a tag locally, not reading a device's own
+broadcast. A search of upstream's issues, PRs and forks turned up nothing attempting local-only
+own-device discovery specifically; it looks like an open angle, not one anyone is already on.
+Not needed for now — noted here as a later experiment, not a current task.

@@ -333,10 +333,12 @@ public class UserSettings {
 
     /**
      * Whether to show and search for the owner's own Apple devices - see
-     * {@link #showAppleDevices}. Null means nobody has turned it on, which is off.
+     * {@link #showAppleDevices}. Null means nobody has touched the setting, which in this fork
+     * (OpenFindMy, built around devices rather than tags) defaults to on; explicitly set to
+     * {@code false} is the only way to turn it off.
      */
     public boolean shouldShowAppleDevices() {
-        return this.showAppleDevices == Boolean.TRUE;
+        return this.showAppleDevices == null || this.showAppleDevices == Boolean.TRUE;
     }
 
     /**
