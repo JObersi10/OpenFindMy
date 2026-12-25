@@ -526,7 +526,7 @@ def exportToString(account: AppleAccount) -> str:
     if account.login_state == LoginState.LOGGED_IN:
         try:
             print(f"[fmip-diagnostic] service_tokens keys: {sorted(account.service_tokens.keys())}")
-            raw_service_data = account._login_state_data.get("mobileme_data")
+            raw_service_data = getattr(account, "_login_state_data", {}).get("mobileme_data")
             if isinstance(raw_service_data, dict):
                 print(f"[fmip-diagnostic] mobileme service-data top-level keys: "
                       f"{sorted(raw_service_data.keys())}")
