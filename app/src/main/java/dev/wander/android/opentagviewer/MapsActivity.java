@@ -2671,9 +2671,21 @@ public class MapsActivity extends AppCompatActivity implements IMapProvider.OnMa
                     beacon.getEmoji(),
                     MarkerPalette.fill(this));
         } else {
+            // BeaconIcon.forBeacon() already draws the right shape per device elsewhere - the
+            // device list and the device screen. This marker was still hardcoded to
+            // R.drawable.apple regardless of what the beacon actually was, so a Mac or an iPad
+            // drew the same plain Apple-logo pin on the map while the very same row correctly
+            // showed a laptop or a tablet icon everywhere else.
+            //
+            // Not used for a third-party accessory's own R.drawable.findmy_accessory icon: that
+            // drawable carries its own colours rather than a single tintable path (see
+            // BeaconIcon.tintFor), and makeMarker always applies iconColor as a tint, so drawing
+            // it here would flatten it to a solid blob. Apple's logo stays the fallback for
+            // those, same as before.
+            final int beaconIcon = BeaconIcon.forBeacon(beacon);
             iconBitmap = VectorImageGeneratorUtil.makeMarker(
                     getResources(),
-                    R.drawable.apple,
+                    beaconIcon == R.drawable.findmy_accessory ? R.drawable.apple : beaconIcon,
                     MarkerPalette.fill(this),
                     MarkerPalette.icon(this)
             );
