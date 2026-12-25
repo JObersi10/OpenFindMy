@@ -28,6 +28,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class PythonAuthService {
@@ -331,8 +332,8 @@ public final class PythonAuthService {
     }
 
     // TEMPORARY - see the fmipProbe call above, which this guards.
-    private static final java.util.concurrent.atomic.AtomicBoolean FMIP_PROBE_RAN =
-            new java.util.concurrent.atomic.AtomicBoolean(false);
+    private static final AtomicBoolean FMIP_PROBE_RAN =
+            new AtomicBoolean(false);
 
     public enum LOGIN_STATE {
         LOGGED_OUT(0),
