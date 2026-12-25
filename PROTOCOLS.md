@@ -38,13 +38,47 @@ shown here can update hours late, or not at all, while Apple's app has it live.
 The real fix is speaking the **Find My iPhone (FMIP)** service — a different Apple service from
 `search-party`. The tokens for it are already fetched on every sign-in and sit unused
 (`mmeFMIPToken`, `mmeFMIPAppToken`, `mmeFMIPSiriToken` — see upstream
-`docs/findmy-export/02-mobileme-delegate.md` §5). What's *not* established anywhere is the
-endpoint itself: its request shape, which token variant it wants, whether it shares the
-Anisette/device-identity headers the rest of the app already sends, and — because this is a
-service that can make someone's phone play a sound — what the rate limits are before anything
-calls it for real. That's genuine reverse-engineering work, not a wiring job, and it's the
-single highest-value thing this fork could do. Tracked here as the top priority; not yet
-implemented because getting it wrong risks the account, not just a blank screen.
+`docs/findmy-export/02-mobileme-delegate.md` §5). That's genuine reverse-engineering work, not a
+wiring job, and it's the single highest-value thing this fork could do - not yet implemented
+because getting it wrong risks the account, not just a blank screen. Two things advanced this
+research without ever sending a live request from this app:
+
+**The request shape itself, from a real HAR capture of icloud.com/find (a live 2026 session).**
+Confirms the endpoint family is exactly what `pyicloud`'s `findmyiphone.py` implements -
+`POST https://<partition>-fmipweb.icloud.com/fmipservice/client/web/{initClient,refreshClient,
+playSound,lostDevice}?clientBuildNumber=...&clientId=<uuid>&dsid=<numeric dsid>` - with a JSON
+body (`{"clientContext": {...}}` for `initClient`/`refreshClient`, `{"device": id, ...}` for the
+action calls, matching the field names pyicloud already showed). `refreshClient`'s response
+lists each device with an `id` field (what the action calls key on), `deviceClass`,
+`lostModeCapable`, `isLocating`, `location`, and more - fields enough to drive a real UI, not
+just a proof of concept.
+
+**What actually authenticates those calls - and it is not `mmeFMIPToken`.** None of the captured
+requests carry any `mmeFMIPToken`-shaped header, `Authorization` header, or Anisette-style
+identity header at all. The only auth is a cookie, stripped from the HAR by the browser's own
+export (Chrome omits `Cookie`/`Set-Cookie` from "Save all as HAR" by default) but present on
+every call; that cookie comes from Apple's classic interactive web sign-in
+(SRP against `idmsa.apple.com`, same place `pyicloud`'s `PyiCloudService.authenticate()` goes,
+not the MobileMe-delegate flow this app's FindMy.py uses for `search-party`/CloudKit). So
+**`pyicloud` doesn't skip authentication either - it just does a second, separate login this app
+has never implemented**, and the partition host itself (`p173-fmipweb.icloud.com` here - the
+`p173-` prefix is per-account) is something `pyicloud` learns from that same web login's
+`webservices.findme.url`, with nothing in this capture showing how to discover it any other way.
+
+**The open idea worth checking before building a second login flow**: this app already
+authenticates one invented Mac to Apple for CloudKit/`search-party` (`MacIdentity`,
+`AdiDeviceIdentity`) using the Anisette/GSA flow, and already holds `mmeAuthToken` (presented as
+HTTP Basic with the numeric `dsid` as username for other services, per
+`docs/findmy-export/02-mobileme-delegate.md` §5.1) and the never-used `mmeFMIPToken`. Whether
+`fmipservice.icloud.com`'s endpoints *also* accept that same Basic-auth scheme - which older
+first-party FMIP clients have historically used, on a different URL shape
+(`fmipservice/device/<dsid>/...` rather than `fmipservice/client/web/...`) - is genuinely
+untested. If they do, this reuses the single sign-in the app already has instead of adding a
+second, separate interactive Apple login with its own 2FA prompt. If they don't, a second login
+is the only path to FMIP at all. The next concrete, low-risk step: a single read-only
+`refreshClient` call from an already-signed-in session, trying `mmeAuthToken` (and separately
+`mmeFMIPToken`) as the Basic-auth password against both URL shapes, logging only the HTTP status
+- no device action, nothing destructive, answers the actual open question before any UI work.
 
 One hard constraint carries over unchanged from upstream's spec: this only ever works for an
 account the user is signed into. A device's live position lives in the owner's iCloud account
