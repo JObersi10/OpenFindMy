@@ -76,6 +76,29 @@ Samsung and Tile are the two with real user bases and are the natural next targe
 device live-location; the rest are listed so they're not silently forgotten, not because they're
 queued next.
 
+## Related prior art: Home Assistant integrations
+
+Not this app, but worth knowing about since two of them share real plumbing with it:
+
+- **[krmax44/homeassistant-findmy](https://github.com/krmax44/homeassistant-findmy)** — a Home
+  Assistant custom integration built on the *same* [FindMy.py](https://github.com/malmeloo/FindMy.py)
+  library this app wraps, exposing AirTags (and presumably other Find My items) as
+  `device_tracker` entities. The closest thing to a sibling project this app has; worth checking
+  if it's hit the live-device-location problem (upstream issue #131) from its own angle, since a
+  fix either project finds for reading the FMIP service would likely transfer.
+- **[gcobb321/icloud3](https://github.com/gcobb321/icloud3)** — already does what issue #131 is
+  about: locating the owner's own iPhones, iPads and Apple Watches live, going well beyond Home
+  Assistant's own bundled iCloud component. If it's open source and actually talks to the FMIP
+  service (rather than, say, scraping Find My's web UI or using a push-notification trick), its
+  source is a second real reference alongside `pyicloud` for how that call is shaped - worth
+  reading before writing OpenFindMy's own FMIP client.
+- **muehlt/home-assistant-findmy** — an older, script-based approach using MQTT auto-discovery.
+  Background only; a forum report describes it mishandling a device name with an apostrophe in
+  it, which may or may not still apply.
+
+None of these are wired into OpenFindMy, and nothing here is a dependency - they're pointers for
+whoever picks up the FMIP work next, not a plan to integrate with Home Assistant itself.
+
 ## Stretch idea: finding your own device locally, without iCloud at all
 
 Rather than always round-tripping through iCloud (crowd-sourced beacon reports *or*, eventually,

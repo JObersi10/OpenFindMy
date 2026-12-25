@@ -426,6 +426,29 @@ def exportToString(account: AppleAccount) -> str:
     cannot hand it over and should not be asked to. A state name is not sensitive.
     """
     print(f"Storing account, login state: {account.login_state}")
+
+    # Temporary, read-only diagnostic for issue #131 (locating the owner's own devices
+    # properly, via the Find My iPhone / FMIP service rather than the slow crowd-sourced
+    # beacon path tags use). The MobileMe delegate response already carries the mmeFMIP*
+    # tokens this would need - they are simply never read today. Nothing here sends a
+    # request anywhere; it only prints what shape the data actually has, once, so the next
+    # real sign-in tells us what to build against instead of guessing from pyicloud's older
+    # reverse-engineering of a different login flow.
+    #
+    # Never the token *values*: those are live credentials. Key names only, and only the
+    # top-level shape of the raw service-data dict - which is where a sibling "urls" entry
+    # (the FMIP service root, if Apple's response carries one for this login flow) would
+    # show up, same as it does in a full iCloud web session login.
+    if account.login_state == LoginState.LOGGED_IN:
+        try:
+            print(f"[fmip-diagnostic] service_tokens keys: {sorted(account.service_tokens.keys())}")
+            raw_service_data = account._login_state_data.get("mobileme_data")
+            if isinstance(raw_service_data, dict):
+                print(f"[fmip-diagnostic] mobileme service-data top-level keys: "
+                      f"{sorted(raw_service_data.keys())}")
+        except Exception:
+            print(f"[fmip-diagnostic] failed to inspect login state: {traceback.format_exc()}")
+
     return json.dumps(account.to_json())
 
 
