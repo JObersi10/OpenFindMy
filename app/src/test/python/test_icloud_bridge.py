@@ -187,7 +187,7 @@ class FakeAsyncAccount:
     than composed - a path that invents its own makes one client look like several.
     """
 
-    serial = "0PENTAGVK7QX"
+    serial = "OPENFINDK7QX"
     identity = SimpleNamespace(
         model="iPhone17,1", os_name="iPhone OS", os_version="18.1",
         os_build="22B83", cfnetwork="1568.100.1", darwin="24.1.0")
@@ -369,9 +369,9 @@ class TestWhatCanBeRecoveredFrom:
         made = session(FakeClient(FakeOptions([
             FakeRecord("F2LX9Q"),
             FakeRecord(FakeAsyncAccount.serial),   # this session's own
-            FakeRecord("0PENTAGVQ4WM"),            # the app, before a reinstall
+            FakeRecord("OPENFINDQ4WM"),            # the app, before a reinstall
             FakeRecord("0PENTAGXR7KD"),            # the desktop exporter
-            FakeRecord("0PENTAGVIEWR"),            # the app, before serials were drawn
+            FakeRecord("OPENFINDIEWR"),            # the app, before serials were drawn
             FakeRecord("0PENTAGXPORT"),            # the exporter, likewise
             FakeRecord("C02XK"),
         ])))
@@ -389,16 +389,16 @@ class TestWhatCanBeRecoveredFrom:
         eight-character prefixes count, and nothing shorter or merely similar.
         """
         made = session(FakeClient(FakeOptions([
-            FakeRecord("0PENTAG"),       # short of the prefix
-            FakeRecord("0PENTAHV1234"),  # one letter off
-            FakeRecord("PENTAGV1234"),   # missing the leading zero
-            FakeRecord("X0PENTAGV123"),  # prefix present, but not at the start
+            FakeRecord("OPENFIN"),       # short of the prefix
+            FakeRecord("OPENFIHD1234"),  # one letter off
+            FakeRecord("PENFIND1234"),   # missing the leading letter
+            FakeRecord("XOPENFIND123"),  # prefix present, but not at the start
         ])))
 
         answer = json.loads(made.recoveryOptions())
 
         assert [d["serial"] for d in answer["devices"]] == [
-            "0PENTAG", "0PENTAHV1234", "PENTAGV1234", "X0PENTAGV123",
+            "OPENFIN", "OPENFIHD1234", "PENFIND1234", "XOPENFIND123",
         ]
 
     def test_a_record_with_no_serial_is_kept_rather_than_guessed_at(self, session):

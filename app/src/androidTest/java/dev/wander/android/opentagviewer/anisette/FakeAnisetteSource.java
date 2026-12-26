@@ -138,7 +138,7 @@ public final class FakeAnisetteSource implements AnisetteSource {
      * reached Apple cannot pass against code that fell back to the constant - which is the
      * regression that matters here, and the one a fake returning the old literal would hide.
      */
-    public static final String SERIAL = "0PENTAGVK7QX";
+    public static final String SERIAL = "OPENFINDK7QX";
 
     @Override
     public String serial() {

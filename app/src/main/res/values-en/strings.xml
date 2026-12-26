@@ -191,7 +191,7 @@ Your tags and their location history stay on this phone — nothing has been los
     <string name="icloud_found_x_tags">Found %1$d tags in your Apple account</string>
     <string name="icloud_x_were_not_tags">%1$d other items on this account carry no location key, so nothing can find them.</string>
     <string name="settings_icloud_switch">Read my tags from my Apple account</string>
-    <string name="settings_icloud_switch_summary">Turning this off stops reading your tag list. It does not remove OpenTagViewer from your Apple device list — that is yours to do in Apple’s own settings.</string>
+    <string name="settings_icloud_switch_summary">Turning this off stops reading your tag list. It does not remove OpenFindMy from your Apple device list — that is yours to do in Apple’s own settings.</string>
     <string name="icloud_results_title">What is on your Apple account</string>
     <string name="icloud_unlock_action">Unlock</string>
     <string name="icloud_results_done">Done</string>
@@ -246,8 +246,8 @@ You can link again later. That needs your Apple device passcode.</string>
     <string name="log_file_has_been_exported_successfully">Log file has been exported successfully</string>
     <string name="failed_to_export_log_file">Could not export the log file</string>
     <string name="show_apple_devices">Show my Apple devices</string>
-    <string name="show_apple_devices_explainer">Your iPhones, iPads and Macs can only be located here through the Find My network, the same way an AirTag is. That means they update rarely and unpredictably, unlike Apple\'s own app, which reads the position a device reports to iCloud itself. Off by default because that coverage is fundamentally incomplete. While off, these devices are neither shown nor searched for.</string>
-    <string name="show_apple_devices_help_link">Help build full support →</string>
+    <string name="show_apple_devices_explainer">On by default: this app is built around locating your own iPhones, iPads and Macs. Today they can only be located here through the Find My network, the same way an AirTag is, so they update rarely and unpredictably - unlike Apple\'s own app, which reads the position a device reports to iCloud directly. Turn this off to hide and stop searching for them, keeping only tags and accessories.</string>
+    <string name="show_apple_devices_help_link">Help build full live-location support →</string>
     <string name="no_app_to_open_a_link_with">No app on this phone can open a web link</string>
     <string name="reorder_tag">Drag to reorder</string>
     <string name="move_to_top">Move to top</string>
@@ -256,7 +256,7 @@ You can link again later. That needs your Apple device passcode.</string>
     <string name="two_factor_again_sign_out">Sign out instead</string>
     <string name="two_factor_again_wrong_code">That code was not accepted. %1$d attempts left.</string>
     <string name="two_factor_again_giving_up">That code was not accepted. Signing out — you will need to sign in again.</string>
-    <string name="icloud_offer_title">Read your tags from iCloud?</string>
+    <string name="icloud_offer_title">Read your devices and tags from iCloud?</string>
     <string name="icloud_offer_message">This app can connect to your Apple account and read your tags from it directly. New tags show up on their own, renaming one writes it back, and there is no zip to export from a Mac.
 
 You can set this up now, or any time later from Settings.</string>
@@ -430,7 +430,7 @@ If Apple simply refused the request, waiting and trying again is worth doing fir
     <string name="anisette_login_needs_coreadi">This phone couldn\'t download a file it needs from Apple (macOS CoreADI). Download the iTunes 12.8.3 disk image from the link below, on a computer or in your browser, put it on this phone and choose it here. A server can still sign you in, but your tags\' locations won\'t load through one.</string>
     <string name="anisette_local_needs_coreadi">This phone couldn\'t download a file it needs from Apple (macOS CoreADI). Download the iTunes 12.8.3 disk image on a computer or in your browser, put it on this phone and choose it here.</string>
     <string name="anisette_coreadi_copy_link">Copy download link</string>
-    <string name="finding_tags_banner">Finding your tags… %1$d left. Keep the app open.</string>
+    <string name="finding_tags_banner">Finding your devices and tags… %1$d left. Keep the app open.</string>
     <string name="import_choice_exporter">OpenTagViewer exporter tags</string>
     <string name="import_choice_openhaystack">OpenHaystack key</string>
     <string name="import_choice_google">Google Find Hub (experimental)</string>
@@ -449,7 +449,7 @@ If Apple simply refused the request, waiting and trying again is worth doing fir
     <string name="icloud_link_connect_button">Connect tags from iCloud</string>
     <string name="icloud_link_check_button">Check for new tags</string>
     <string name="onboarding_step">Step %1$d of %2$d</string>
-    <string name="onboarding_tags_title">Get your tags</string>
+    <string name="onboarding_tags_title">Get your devices and tags</string>
     <string name="onboarding_tags_body">Read your tags from your iCloud account. You can also import a file from the exporter later, from the map\'s menu.</string>
     <string name="onboarding_later">Later</string>
     <string name="onboarding_nearby_title">Tags near you</string>

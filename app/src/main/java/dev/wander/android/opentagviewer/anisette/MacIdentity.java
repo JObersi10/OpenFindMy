@@ -41,7 +41,7 @@ import java.util.Locale;
  * edge lets it through. That Apple then issues {@code searchPartyToken} to it as it did to the
  * {@code macOS} spelling has not been seen yet.
  *
- * <p>The serial is this app's own {@code 0PENTAGV} serial, so the device-list entry stays
+ * <p>The serial is this app's own {@code OPENFIND} serial, so the device-list entry stays
  * recognisable (rule 11). Apple has not been seen to check serials at all.
  */
 public final class MacIdentity {

@@ -417,7 +417,7 @@ public final class LocalAnisette implements AnisetteSource {
                             AdiDeviceIdentity.Hardware.LEGACY_MAC);
 
             // Same argument for the serial, for the same reason: an install with an identity
-            // and no stored serial has been telling Apple it is 0PENTAGVIEWR, and drawing it a
+            // and no stored serial has been telling Apple it is OPENFINDIEWR, and drawing it a
             // new one now would register a second device beside the row it already has.
             return new AdiDeviceIdentity(deviceId, adiId, localUser,
                     serialFrom(preferences), hardware);

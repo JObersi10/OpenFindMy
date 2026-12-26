@@ -191,7 +191,7 @@ Ihre Tags und deren Standortverlauf bleiben auf diesem Telefon – es ist nichts
     <string name="icloud_found_x_tags">%1$d Tags in deinem Apple-Konto gefunden</string>
     <string name="icloud_x_were_not_tags">%1$d weitere Einträge in diesem Konto haben keinen Ortungsschlüssel und können daher nicht gefunden werden.</string>
     <string name="settings_icloud_switch">Meine Tags aus meinem Apple-Konto lesen</string>
-    <string name="settings_icloud_switch_summary">Wenn du dies deaktivierst, wird deine Tag-Liste nicht mehr gelesen. OpenTagViewer wird dadurch nicht aus deiner Apple-Geräteliste entfernt — das musst du in den Einstellungen von Apple selbst tun.</string>
+    <string name="settings_icloud_switch_summary">Wenn du dies deaktivierst, wird deine Tag-Liste nicht mehr gelesen. OpenFindMy wird dadurch nicht aus deiner Apple-Geräteliste entfernt — das musst du in den Einstellungen von Apple selbst tun.</string>
     <string name="icloud_results_title">Was in deinem Apple-Konto ist</string>
     <string name="icloud_unlock_action">Entsperren</string>
     <string name="icloud_results_done">Fertig</string>
@@ -246,8 +246,8 @@ Du kannst sie später wieder verknüpfen. Dafür brauchst du den Gerätecode dei
     <string name="log_file_has_been_exported_successfully">Protokolldatei wurde exportiert</string>
     <string name="failed_to_export_log_file">Protokolldatei konnte nicht exportiert werden</string>
     <string name="show_apple_devices">Meine Apple-Geräte anzeigen</string>
-    <string name="show_apple_devices_explainer">Deine iPhones, iPads und Macs lassen sich hier nur über das Wo-ist-Netzwerk orten, genau wie ein AirTag. Sie werden daher selten und unvorhersehbar aktualisiert – anders als in Apples eigener App, die die Position ausliest, die ein Gerät selbst an iCloud meldet. Standardmäßig aus, weil diese Abdeckung grundsätzlich unvollständig ist. Solange die Option aus ist, werden diese Geräte weder angezeigt noch gesucht.</string>
-    <string name="show_apple_devices_help_link">Hilf mit, volle Unterstützung zu bauen →</string>
+    <string name="show_apple_devices_explainer">Standardmäßig aktiviert: Diese App ist darauf ausgelegt, deine eigenen iPhones, iPads und Macs zu orten. Derzeit können sie hier nur über das Wo ist?-Netzwerk geortet werden, genau wie ein AirTag, weshalb sie selten und unvorhersehbar aktualisiert werden – anders als Apples eigene App, die die Position direkt von iCloud abruft. Schalte dies aus, um sie auszublenden und die Suche nach ihnen zu beenden; es bleiben dann nur Tags und Zubehör übrig.</string>
+    <string name="show_apple_devices_help_link">Hilf mit, vollständige Live-Standort-Unterstützung aufzubauen →</string>
     <string name="no_app_to_open_a_link_with">Keine App auf diesem Telefon kann einen Weblink öffnen</string>
     <string name="reorder_tag">Zum Umsortieren ziehen</string>
     <string name="move_to_top">Nach oben verschieben</string>
@@ -256,7 +256,7 @@ Du kannst sie später wieder verknüpfen. Dafür brauchst du den Gerätecode dei
     <string name="two_factor_again_sign_out">Stattdessen abmelden</string>
     <string name="two_factor_again_wrong_code">Dieser Code wurde nicht akzeptiert. Noch %1$d Versuche.</string>
     <string name="two_factor_again_giving_up">Dieser Code wurde nicht akzeptiert. Du wirst abgemeldet und musst dich erneut anmelden.</string>
-    <string name="icloud_offer_title">Deine Tags aus iCloud lesen?</string>
+    <string name="icloud_offer_title">Deine Geräte und Tags aus iCloud lesen?</string>
     <string name="icloud_offer_message">Diese App kann sich mit deinem Apple-Konto verbinden und deine Tags direkt daraus lesen. Neue Tags erscheinen von selbst, ein neuer Name wird zurückgeschrieben, und es muss keine ZIP-Datei mehr auf einem Mac exportiert werden.
 
 Du kannst das jetzt einrichten oder jederzeit später in den Einstellungen.</string>
@@ -430,7 +430,7 @@ Wenn Apple die Anfrage lediglich abgelehnt hat, lohnt es sich, zu warten und es 
     <string name="anisette_login_needs_coreadi">Dieses Telefon konnte eine benötigte Datei nicht von Apple herunterladen (macOS CoreADI). Lade das iTunes-12.8.3-Image über den Link unten herunter, am Computer oder im Browser, lege es auf dieses Telefon und wähle es hier aus. Ein Server kann dich zwar anmelden, aber die Standorte deiner Tags werden darüber nicht geladen.</string>
     <string name="anisette_local_needs_coreadi">Dieses Telefon konnte eine benötigte Datei nicht von Apple herunterladen (macOS CoreADI). Lade das iTunes-12.8.3-Image am Computer oder im Browser herunter, lege es auf dieses Telefon und wähle es hier aus.</string>
     <string name="anisette_coreadi_copy_link">Download-Link kopieren</string>
-    <string name="finding_tags_banner">Deine Tags werden gesucht… noch %1$d. Lass die App geöffnet.</string>
+    <string name="finding_tags_banner">Deine Geräte und Tags werden gesucht… noch %1$d. Lass die App geöffnet.</string>
     <string name="import_choice_exporter">Tags aus dem OpenTagViewer-Exporter</string>
     <string name="import_choice_openhaystack">OpenHaystack-Schlüssel</string>
     <string name="import_choice_google">Google Find Hub (experimentell)</string>
@@ -449,7 +449,7 @@ Wenn Apple die Anfrage lediglich abgelehnt hat, lohnt es sich, zu warten und es 
     <string name="icloud_link_connect_button">Tags aus iCloud verbinden</string>
     <string name="icloud_link_check_button">Nach neuen Tags suchen</string>
     <string name="onboarding_step">Schritt %1$d von %2$d</string>
-    <string name="onboarding_tags_title">Deine Tags holen</string>
+    <string name="onboarding_tags_title">Deine Geräte und Tags holen</string>
     <string name="onboarding_tags_body">Lies deine Tags aus deinem iCloud-Konto. Du kannst später auch eine Datei aus dem Exporter importieren, über das Menü der Karte.</string>
     <string name="onboarding_later">Später</string>
     <string name="onboarding_nearby_title">Tags in deiner Nähe</string>

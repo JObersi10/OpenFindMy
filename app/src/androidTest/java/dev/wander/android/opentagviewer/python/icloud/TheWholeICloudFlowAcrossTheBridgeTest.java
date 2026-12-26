@@ -181,7 +181,7 @@ public class TheWholeICloudFlowAcrossTheBridgeTest {
         this.service.join("an-escrow-passcode").blockingFirst();
 
         assertEquals("the peer was registered under something other than this session's serial",
-                "0PENTAGVK7QX", this.reached("joinedSerial"));
+                "OPENFINDK7QX", this.reached("joinedSerial"));
     }
 
     /**

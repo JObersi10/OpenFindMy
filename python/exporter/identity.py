@@ -142,7 +142,7 @@ CLOUDKIT_DEVICE_NAME = DEVICE_NAME
 """Older spelling, kept for anything still importing it."""
 
 
-APP_SERIAL_PREFIX = "0PENTAGV"
+APP_SERIAL_PREFIX = "OPENFIND"
 """
 What the Android app's serials begin with, mirroring :data:`SERIAL_PREFIX` for this program.
 
@@ -175,7 +175,7 @@ def written_by_opentagviewer(serial: str | None) -> bool:
     reinstall's, the other program's, and one per trust-circle join. The prefixes are the stable
     part by design: see :data:`SERIAL_PREFIX`, which exists so an entry is identifiable as ours.
 
-    Both legacy constants are caught without being named, since `0PENTAGVIEWR` and `0PENTAGXPORT`
+    Both legacy constants are caught without being named, since `OPENFINDIEWR` and `0PENTAGXPORT`
     begin with their own prefixes.
 
     :param serial: The serial off an escrow record, which may be absent or a non-string - the

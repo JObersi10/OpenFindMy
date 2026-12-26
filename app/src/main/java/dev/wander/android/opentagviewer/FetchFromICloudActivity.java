@@ -587,8 +587,8 @@ public class FetchFromICloudActivity extends AppCompatActivity {
                 hardware == AdiDeviceIdentity.Hardware.IPHONE
                         ? R.drawable.smartphone_24px : R.drawable.laptop_24px);
 
-        // The same chip in the prose. It is the value the sentence is about, and it reads as a
-        // typo in body text - it has a zero for an O and no vowel after "0PENTAGV".
+        // The same chip in the prose. It is the value the sentence is about - this fork's own
+        // "OPENFIND" serial prefix, not a typo.
         // Read from the resource rather than from the view: the view may already hold an expanded
         // copy from a previous visit to this step, and expanding twice leaves the ^1 gone and the
         // chip applied to nothing.

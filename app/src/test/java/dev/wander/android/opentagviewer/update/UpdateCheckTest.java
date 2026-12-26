@@ -21,7 +21,7 @@ public class UpdateCheckTest {
 
     private static String release(final String tag, final boolean draft, final boolean pre) {
         return "{\"tag_name\":\"" + tag + "\",\"draft\":" + draft + ",\"prerelease\":" + pre
-                + ",\"html_url\":\"https://github.com/parawanderer/OpenTagViewer/releases/tag/"
+                + ",\"html_url\":\"https://github.com/JObersi10/OpenFindMy/releases/tag/"
                 + tag + "\"}";
     }
 
@@ -42,7 +42,7 @@ public class UpdateCheckTest {
     }
 
     private UpdateCheck againstTheFake() {
-        return new UpdateCheck(this.github.url() + "/repos/parawanderer/OpenTagViewer/releases");
+        return new UpdateCheck(this.github.url() + "/repos/JObersi10/OpenFindMy/releases");
     }
 
     @Test
@@ -54,7 +54,7 @@ public class UpdateCheckTest {
                 release("macos-exporter-v1.0.3.2-test", false, false)));
 
         assertEquals("1.2.0", newest.get().getVersion());
-        assertEquals("https://github.com/parawanderer/OpenTagViewer/releases/tag/android-app-v1.2.0",
+        assertEquals("https://github.com/JObersi10/OpenFindMy/releases/tag/android-app-v1.2.0",
                 newest.get().getPageUrl());
     }
 
@@ -118,7 +118,7 @@ public class UpdateCheckTest {
 
     @Test
     public void itAsksGitHubWithAUserAgentAndNothingElseAboutTheUser() throws IOException {
-        this.github.answer("/repos/parawanderer/OpenTagViewer/releases", 200,
+        this.github.answer("/repos/JObersi10/OpenFindMy/releases", 200,
                 list(release("android-app-v1.2.0", false, false)));
 
         final Optional<UpdateCheck.Release> newest = this.againstTheFake().newest();
@@ -132,7 +132,7 @@ public class UpdateCheckTest {
 
     @Test
     public void aRefusalIsAnErrorNotNoUpdate() {
-        this.github.answer("/repos/parawanderer/OpenTagViewer/releases", 403,
+        this.github.answer("/repos/JObersi10/OpenFindMy/releases", 403,
                 "{\"message\":\"API rate limit exceeded\"}");
 
         assertThrows(IOException.class, () -> this.againstTheFake().newest());

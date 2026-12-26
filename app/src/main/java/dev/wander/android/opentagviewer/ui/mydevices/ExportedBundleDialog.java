@@ -72,7 +72,7 @@ public final class ExportedBundleDialog {
             }
 
             clipboard.setPrimaryClip(
-                    ClipData.newPlainText("OpenTagViewer code", BundlePasscode.format(passcode)));
+                    ClipData.newPlainText("OpenFindMy code", BundlePasscode.format(passcode)));
 
             // Android 13 shows its own confirmation, and a toast on top of it reads as a bug.
             // Below that there is nothing, and silence after a tap looks like a dead button.

@@ -229,14 +229,14 @@ class TestItIsWhatActuallyGoesToApple:
 
     def test_a_caller_that_names_an_identity_keeps_it(self, tmp_path):
         """The app passes its own, and must not have it replaced by the exporter's."""
-        theirs = icloud.ClientIdentity(serial="0PENTAGVK7QX", device_name="OpenTagViewer")
+        theirs = icloud.ClientIdentity(serial="OPENFINDK7QX", device_name="OpenTagViewer")
 
         account = icloud.make_account(
             "https://example.invalid",
             identity=theirs,
             identity_path=tmp_path / "identity.json")
 
-        assert account.serial == "0PENTAGVK7QX"
+        assert account.serial == "OPENFINDK7QX"
 
 
 @pytest.mark.parametrize("draw", range(20))

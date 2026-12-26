@@ -35,7 +35,7 @@ public class MacIdentityTest {
         assertTrue(mac.deviceId(), mac.deviceId().matches("00006000-[0-9A-F]{16}"));
         assertTrue(mac.localUserUuid(), mac.localUserUuid().matches("[0-9A-F]{32}"));
         assertTrue(mac.hostUuid(), mac.hostUuid().matches("[0-9a-f]{32}"));
-        assertTrue(mac.serial(), mac.serial().matches("0PENTAGV[0-9A-Z]{4}"));
+        assertTrue(mac.serial(), mac.serial().matches("OPENFIND[0-9A-Z]{4}"));
         assertEquals(0, mac.routing());
         assertEquals(0, mac.provisionedAtMillis());
     }

@@ -103,7 +103,7 @@ public class FetchFromICloudFlowTest {
      * matters: the app registers under one serial and the screen names another, and the row the
      * user finds looks like somebody else's device.
      */
-    private static final String THE_STORED_SERIAL = "0PENTAGVK7QX";
+    private static final String THE_STORED_SERIAL = "OPENFINDK7QX";
 
     @Before
     public void giveThisInstallASerialToShow() {

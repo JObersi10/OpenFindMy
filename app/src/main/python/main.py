@@ -411,6 +411,90 @@ def loginSync(email: str, password: str, anisetteServerUrl: str,
         return failure
 
 
+def fmipProbe(account: AppleAccount) -> str:
+    """
+    EXPERIMENTAL, temporary, not wired to any button yet - call manually when there is a real
+    signed-in session to test with. See PROTOCOLS.md's FMIP section for the full evidence this
+    is built from (a HAR of icloud.com/find, a Wireshark capture of the native macOS app, and
+    FMIPCore.framework's own strings, extracted from the local dyld shared cache).
+
+    A single read-only request, answering the one open question nothing else could: whether
+    this app's existing session - the mmeFMIPToken already fetched at sign-in and discarded -
+    authenticates against Apple's *device*-style Find My iPhone API
+    (`/fmipservice/device/<dsid>/...`, the one `FMIPAuthKitAuthenticationController` drives with
+    an `X-Apple-Command-AuthToken` header) the same way a real Mac's own AuthKit account does.
+    If it does, device live-location and Ring-via-iCloud need no second Apple sign-in at all -
+    see the *web*-style endpoint's cookie-only auth, which does. If it does not, a 401 here costs
+    nothing: `initClient` changes no state on the account, and a failed request different from a
+    scraper looks exactly like someone's Find My app opening and immediately losing connectivity
+    - which is not a notable shape of request to Apple's edge.
+
+    Tried against both hosts an account's own traffic was observed using
+    (`p173-fmip.icloud.com`, `p173-fmipmobile.icloud.com`) - the partition prefix is per-account,
+    so this only works for the account that happened to test those hosts, and would need
+    discovering properly (or just trying the bare hostname) for anyone else.
+
+    :return: JSON with one entry per (host, token) pair tried - the HTTP status if a response
+        came back, or the exception text if the request itself failed. Never raises.
+    """
+    try:
+        dsid = account.dsid
+        tokens = account.service_tokens
+    except Exception:
+        return json.dumps({"ok": False, "error": traceback.format_exc()})
+
+    candidate_tokens = {
+        "mmeFMIPToken": tokens.get("mmeFMIPToken"),
+        "mmeFMIPAppToken": tokens.get("mmeFMIPAppToken"),
+    }
+    hosts = ("p173-fmip.icloud.com", "p173-fmipmobile.icloud.com")
+
+    # Round 2: FMIPCore's strings name these three headers but never show a literal value for
+    # any of them (not a string constant anywhere in the binary - likely built from an enum or
+    # a version number at runtime). These are guesses, not evidence, tried as one extra header
+    # set alongside the bare one from round 1 so a status change between the two at least shows
+    # whether headers are the missing piece at all.
+    extra_header_sets = {
+        "no-extra-headers": {},
+        "guessed-extra-headers": {
+            "X-Apple-AuthScheme": "Mobileme",
+            "X-Apple-Find-API-Ver": "3.0",
+            "X-Apple-Realm-Support": "1",
+        },
+    }
+
+    async def _probe() -> dict:
+        results = {}
+        for host in hosts:
+            url = f"https://{host}/fmipservice/device/{dsid}/initClient"
+            for token_name, token_value in candidate_tokens.items():
+                if not token_value:
+                    results[f"{host} / {token_name}"] = {"skipped": "token not present"}
+                    continue
+                for header_set_name, extra_headers in extra_header_sets.items():
+                    key = f"{host} / {token_name} / {header_set_name}"
+                    try:
+                        resp = await account._asyncacc._http.post(
+                            url,
+                            data=json.dumps({"clientContext": {"fmly": True}}).encode("utf-8"),
+                            headers={
+                                "X-Apple-Command-AuthToken": token_value,
+                                "Content-Type": "application/json",
+                                **extra_headers,
+                            },
+                        )
+                        results[key] = {"status": resp.status_code}
+                    except Exception as e:
+                        results[key] = {"error": str(e)}
+        return results
+
+    try:
+        results = account._evt_loop.run_until_complete(_probe())
+        return json.dumps({"ok": True, "results": results})
+    except Exception:
+        return json.dumps({"ok": False, "error": traceback.format_exc()})
+
+
 def exportToString(account: AppleAccount) -> str:
     """
     Replaces the old account.export() pattern. In FindMy 0.9.x, AppleAccount uses to_json/from_json.
@@ -426,6 +510,37 @@ def exportToString(account: AppleAccount) -> str:
     cannot hand it over and should not be asked to. A state name is not sensitive.
     """
     print(f"Storing account, login state: {account.login_state}")
+
+    # Temporary, read-only diagnostic for issue #131 (locating the owner's own devices
+    # properly, via the Find My iPhone / FMIP service rather than the slow crowd-sourced
+    # beacon path tags use). The MobileMe delegate response already carries the mmeFMIP*
+    # tokens this would need - they are simply never read today. Nothing here sends a
+    # request anywhere; it only prints what shape the data actually has, once, so the next
+    # real sign-in tells us what to build against instead of guessing from pyicloud's older
+    # reverse-engineering of a different login flow.
+    #
+    # Never the token *values*: those are live credentials. Key names only, and only the
+    # top-level shape of the raw service-data dict - which is where a sibling "urls" entry
+    # (the FMIP service root, if Apple's response carries one for this login flow) would
+    # show up, same as it does in a full iCloud web session login.
+    if account.login_state == LoginState.LOGGED_IN:
+        try:
+            print(f"[fmip-diagnostic] service_tokens keys: {sorted(account.service_tokens.keys())}")
+            raw_service_data = getattr(account, "_login_state_data", {}).get("mobileme_data")
+            if isinstance(raw_service_data, dict):
+                print(f"[fmip-diagnostic] mobileme service-data top-level keys: "
+                      f"{sorted(raw_service_data.keys())}")
+        except Exception:
+            print(f"[fmip-diagnostic] failed to inspect login state: {traceback.format_exc()}")
+
+        # TEMPORARY, one-shot, manually triggered tonight - not meant to survive this session.
+        # exportToString is the fresh-sign-in path; fmipProbe also has a separate trigger on
+        # the restore path in PythonAuthService.restoreAccount. See PROTOCOLS.md's FMIP section.
+        try:
+            print(f"[fmip-probe] {fmipProbe(account)}")
+        except Exception:
+            print(f"[fmip-probe] failed: {traceback.format_exc()}")
+
     return json.dumps(account.to_json())
 
 
@@ -2294,7 +2409,7 @@ def buildExportBundle(
         `namingRecordPlist`, each an XML plist as the app stores it, and optionally
         `alignmentPlist`. The naming record is **not** optional: the importer inner-joins the two
         and silently drops an accessory it cannot pair with one.
-    :param via: `OpenTagViewer.android:<versionName>`. Passed from Java rather than built here,
+    :param via: `OpenFindMy.android:<versionName>`. Passed from Java rather than built here,
         because `build_export` refuses to invent it and the version lives in `BuildConfig`.
     :param sourceUser: What the recipient sees as "exported by". A label, never an Apple ID.
     :param exportedAtMs: Milliseconds since the epoch, passed rather than read from the clock.

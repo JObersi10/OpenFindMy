@@ -52,7 +52,7 @@ public interface BundleBuilder {
     }
 
     /**
-     * @param via what to stamp as the producer, {@code OpenTagViewer.android:<versionName>}.
+     * @param via what to stamp as the producer, {@code OpenFindMy.android:<versionName>}.
      *            Passed rather than built here because the shared package refuses to invent one,
      *            and rightly: three programs write this format and {@code via:} is the only thing
      *            in a zip that says which.

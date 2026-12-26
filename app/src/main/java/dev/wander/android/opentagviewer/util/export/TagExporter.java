@@ -75,7 +75,7 @@ public final class TagExporter {
      * what it does.
      *
      * @param destination where the user chose to put it. Closed by the caller, which opened it.
-     * @param via         {@code OpenTagViewer.android:<versionName>}, from {@code BuildConfig}.
+     * @param via         {@code OpenFindMy.android:<versionName>}, from {@code BuildConfig}.
      * @throws NothingToExportException            if the selection cannot make a bundle
      * @throws BundleBuilder.BundleBuildException  if the app failed at building one
      * @throws java.io.IOException                 if the destination will not take it

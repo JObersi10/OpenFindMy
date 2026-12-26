@@ -191,7 +191,7 @@
     <string name="icloud_found_x_tags">Apple 계정에서 태그 %1$d개를 찾았습니다</string>
     <string name="icloud_x_were_not_tags">이 계정의 다른 %1$d개 항목에는 위치 키가 없어 아무것도 찾을 수 없습니다.</string>
     <string name="settings_icloud_switch">Apple 계정에서 내 태그 읽기</string>
-    <string name="settings_icloud_switch_summary">끄면 태그 목록 읽기를 중단합니다. Apple 기기 목록에서 OpenTagViewer가 제거되지는 않습니다. 그것은 Apple 설정에서 직접 하셔야 합니다.</string>
+    <string name="settings_icloud_switch_summary">끄면 태그 목록 읽기를 중단합니다. Apple 기기 목록에서 OpenFindMy가 제거되지는 않습니다. 그것은 Apple 설정에서 직접 하셔야 합니다.</string>
     <string name="icloud_results_title">Apple 계정에 있는 항목</string>
     <string name="icloud_unlock_action">잠금 해제</string>
     <string name="icloud_results_done">완료</string>
@@ -246,8 +246,8 @@
     <string name="log_file_has_been_exported_successfully">로그 파일을 내보냈습니다</string>
     <string name="failed_to_export_log_file">로그 파일을 내보내지 못했습니다</string>
     <string name="show_apple_devices">내 Apple 기기 표시</string>
-    <string name="show_apple_devices_explainer">iPhone, iPad, Mac은 여기서 AirTag와 같은 방식으로 나의 찾기 네트워크를 통해서만 위치를 확인할 수 있습니다. 그래서 갱신이 드물고 예측하기 어렵습니다. 기기가 직접 iCloud에 보고한 위치를 읽는 Apple 앱과는 다릅니다. 이런 범위는 근본적으로 불완전하므로 기본값은 꺼짐입니다. 꺼져 있는 동안 이 기기들은 표시되지도, 검색되지도 않습니다.</string>
-    <string name="show_apple_devices_help_link">완전한 지원 구현에 참여하기 →</string>
+    <string name="show_apple_devices_explainer">기본적으로 켜짐: 이 앱은 내 iPhone, iPad, Mac의 위치를 찾는 데 중점을 두고 만들어졌습니다. 현재는 AirTag와 마찬가지로 Find My 네트워크를 통해서만 위치를 찾을 수 있어 업데이트가 드물고 예측하기 어렵습니다. iCloud에 직접 위치를 보고하는 Apple 자체 앱과는 다릅니다. 이 설정을 끄면 이러한 기기가 숨겨지고 더 이상 검색되지 않으며, 태그와 액세서리만 남습니다.</string>
+    <string name="show_apple_devices_help_link">실시간 위치 지원을 완성하는 데 도움 주기 →</string>
     <string name="no_app_to_open_a_link_with">이 휴대전화에는 웹 링크를 열 수 있는 앱이 없습니다</string>
     <string name="reorder_tag">드래그하여 순서 변경</string>
     <string name="move_to_top">맨 위로 이동</string>
@@ -256,7 +256,7 @@
     <string name="two_factor_again_sign_out">대신 로그아웃</string>
     <string name="two_factor_again_wrong_code">코드가 거부되었습니다. %1$d회 남았습니다.</string>
     <string name="two_factor_again_giving_up">코드가 거부되었습니다. 로그아웃합니다. 다시 로그인해야 합니다.</string>
-    <string name="icloud_offer_title">iCloud에서 태그를 불러올까요?</string>
+    <string name="icloud_offer_title">iCloud에서 기기와 태그를 불러올까요?</string>
     <string name="icloud_offer_message">이 앱은 Apple 계정에 연결해 태그를 직접 불러올 수 있습니다. 새 태그가 저절로 나타나고, 이름을 바꾸면 계정에도 반영되며, Mac에서 zip을 내보낼 필요가 없습니다.
 
 지금 설정하거나, 나중에 설정에서 언제든 설정할 수 있습니다.</string>
@@ -430,7 +430,7 @@ Apple이 요청을 거부한 것뿐이라면 잠시 기다렸다가 다시 시�
     <string name="anisette_login_needs_coreadi">이 휴대폰에서 Apple로부터 필요한 파일(macOS CoreADI)을 다운로드하지 못했습니다. 아래 링크에서 iTunes 12.8.3 디스크 이미지를 컴퓨터나 브라우저로 다운로드해 이 휴대폰에 넣은 뒤 여기서 선택하세요. 서버로도 로그인은 할 수 있지만 태그 위치는 불러오지 못합니다.</string>
     <string name="anisette_local_needs_coreadi">이 휴대폰에서 Apple로부터 필요한 파일(macOS CoreADI)을 다운로드하지 못했습니다. iTunes 12.8.3 디스크 이미지를 컴퓨터나 브라우저로 다운로드해 이 휴대폰에 넣은 뒤 여기서 선택하세요.</string>
     <string name="anisette_coreadi_copy_link">다운로드 링크 복사</string>
-    <string name="finding_tags_banner">태그를 찾는 중… %1$d개 남음. 앱을 열어 두세요.</string>
+    <string name="finding_tags_banner">기기와 태그를 찾는 중… %1$d개 남음. 앱을 열어 두세요.</string>
     <string name="import_choice_exporter">OpenTagViewer 내보내기 도구의 태그</string>
     <string name="import_choice_openhaystack">OpenHaystack 키</string>
     <string name="import_choice_google">Google Find Hub (실험적)</string>
@@ -449,7 +449,7 @@ Apple이 요청을 거부한 것뿐이라면 잠시 기다렸다가 다시 시�
     <string name="icloud_link_connect_button">iCloud에서 태그 연결</string>
     <string name="icloud_link_check_button">새 태그 확인</string>
     <string name="onboarding_step">%2$d단계 중 %1$d단계</string>
-    <string name="onboarding_tags_title">태그 가져오기</string>
+    <string name="onboarding_tags_title">기기와 태그 가져오기</string>
     <string name="onboarding_tags_body">iCloud 계정에서 태그를 읽어 옵니다. 나중에 지도 메뉴에서 내보내기 도구의 파일을 가져올 수도 있습니다.</string>
     <string name="onboarding_later">나중에</string>
     <string name="onboarding_nearby_title">근처의 태그</string>

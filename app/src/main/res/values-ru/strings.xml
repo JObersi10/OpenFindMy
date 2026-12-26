@@ -191,7 +191,7 @@
     <string name="icloud_found_x_tags">В учётной записи Apple найдено меток: %1$d</string>
     <string name="icloud_x_were_not_tags">Ещё %1$d записей в этой учётной записи не содержат ключа геолокации, поэтому найти их невозможно.</string>
     <string name="settings_icloud_switch">Читать мои метки из учётной записи Apple</string>
-    <string name="settings_icloud_switch_summary">Отключение прекращает чтение списка меток. OpenTagViewer при этом не удаляется из списка устройств Apple — это нужно сделать самому в настройках Apple.</string>
+    <string name="settings_icloud_switch_summary">Отключение прекращает чтение списка меток. OpenFindMy при этом не удаляется из списка устройств Apple — это нужно сделать самому в настройках Apple.</string>
     <string name="icloud_results_title">Что есть в вашей учётной записи Apple</string>
     <string name="icloud_unlock_action">Разблокировать</string>
     <string name="icloud_results_done">Готово</string>
@@ -246,8 +246,8 @@
     <string name="log_file_has_been_exported_successfully">Файл журнала экспортирован</string>
     <string name="failed_to_export_log_file">Не удалось экспортировать файл журнала</string>
     <string name="show_apple_devices">Показывать мои устройства Apple</string>
-    <string name="show_apple_devices_explainer">Ваши iPhone, iPad и Mac можно найти здесь только через сеть «Локатор», так же как AirTag. Поэтому они обновляются редко и непредсказуемо — в отличие от приложения Apple, которое считывает координаты, отправляемые самим устройством в iCloud. По умолчанию выключено, потому что такое покрытие принципиально неполное. Пока настройка выключена, эти устройства не отображаются и не запрашиваются.</string>
-    <string name="show_apple_devices_help_link">Помогите реализовать полную поддержку →</string>
+    <string name="show_apple_devices_explainer">Включено по умолчанию: это приложение создано для определения местоположения ваших собственных iPhone, iPad и Mac. Сейчас их можно найти здесь только через сеть Find My, так же как AirTag, поэтому обновления происходят редко и непредсказуемо - в отличие от собственного приложения Apple, которое считывает местоположение, переданное напрямую в iCloud. Отключите это, чтобы скрыть их и прекратить поиск; останутся только метки и аксессуары.</string>
+    <string name="show_apple_devices_help_link">Помочь реализовать полноценную поддержку живого местоположения →</string>
     <string name="no_app_to_open_a_link_with">На этом телефоне нет приложения, способного открыть веб-ссылку</string>
     <string name="reorder_tag">Перетащите, чтобы изменить порядок</string>
     <string name="move_to_top">Переместить наверх</string>
@@ -256,7 +256,7 @@
     <string name="two_factor_again_sign_out">Выйти из аккаунта</string>
     <string name="two_factor_again_wrong_code">Код не принят. Осталось попыток: %1$d.</string>
     <string name="two_factor_again_giving_up">Код не принят. Выполняется выход — потребуется войти снова.</string>
-    <string name="icloud_offer_title">Читать метки из iCloud?</string>
+    <string name="icloud_offer_title">Читать ваши устройства и метки из iCloud?</string>
     <string name="icloud_offer_message">Приложение может подключиться к вашей учётной записи Apple и читать метки прямо из неё. Новые метки появляются сами, переименование сохраняется обратно, и не нужно экспортировать zip-архив на Mac.
 
 Можно настроить сейчас или в любой момент позже в настройках.</string>
@@ -430,7 +430,7 @@
     <string name="anisette_login_needs_coreadi">Телефону не удалось скачать у Apple нужный файл (macOS CoreADI). Скачайте образ диска iTunes 12.8.3 по ссылке ниже — на компьютере или в браузере, — перенесите его на этот телефон и выберите здесь. Сервер по-прежнему может выполнить вход, но местоположения ваших меток через него не загрузятся.</string>
     <string name="anisette_local_needs_coreadi">Телефону не удалось скачать у Apple нужный файл (macOS CoreADI). Скачайте образ диска iTunes 12.8.3 на компьютере или в браузере, перенесите его на этот телефон и выберите здесь.</string>
     <string name="anisette_coreadi_copy_link">Скопировать ссылку для загрузки</string>
-    <string name="finding_tags_banner">Ищем ваши метки… осталось %1$d. Не закрывайте приложение.</string>
+    <string name="finding_tags_banner">Ищем ваши устройства и метки… осталось %1$d. Не закрывайте приложение.</string>
     <string name="import_choice_exporter">Метки из экспортёра OpenTagViewer</string>
     <string name="import_choice_openhaystack">Ключ OpenHaystack</string>
     <string name="import_choice_google">Google Find Hub (экспериментально)</string>
@@ -449,7 +449,7 @@
     <string name="icloud_link_connect_button">Подключить метки из iCloud</string>
     <string name="icloud_link_check_button">Проверить новые метки</string>
     <string name="onboarding_step">Шаг %1$d из %2$d</string>
-    <string name="onboarding_tags_title">Получите свои метки</string>
+    <string name="onboarding_tags_title">Получите свои устройства и метки</string>
     <string name="onboarding_tags_body">Загрузите метки из аккаунта iCloud. Позже можно также импортировать файл экспортёра через меню карты.</string>
     <string name="onboarding_later">Позже</string>
     <string name="onboarding_nearby_title">Метки рядом</string>

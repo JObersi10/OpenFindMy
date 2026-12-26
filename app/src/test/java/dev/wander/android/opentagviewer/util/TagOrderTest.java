@@ -27,18 +27,19 @@ public class TagOrderTest {
     // --- before anybody has arranged anything -------------------------------------------------
 
     /**
-     * <b>Accessories lead, the owner's own devices follow.</b>
+     * <b>The owner's own devices lead, accessories follow.</b>
      *
-     * <p>The order a new user gets. Accessories first because they are the ones the app can
-     * actually keep up to date - a device is only findable through the crowd-sourced network
-     * here, so it updates rarely and is the least useful row on the screen.
+     * <p>The order a new user gets. Devices first because this fork is built around them - see
+     * {@link TagOrder}'s class doc. A device is still only findable through the crowd-sourced
+     * network here and updates rarely, which is exactly why it belongs where it is seen rather
+     * than at the bottom where it would be missed.
      */
     @Test
-    public void unarrangedTagsPutAccessoriesBeforeTheOwnersDevices() {
+    public void unarrangedTagsPutTheOwnersDevicesBeforeAccessories() {
         final List<BeaconInformation> mixed = Arrays.asList(
                 device("ipad"), accessory("airtag"), device("macbook"), accessory("chipolo"));
 
-        assertEquals(Arrays.asList("airtag", "chipolo", "ipad", "macbook"),
+        assertEquals(Arrays.asList("ipad", "macbook", "airtag", "chipolo"),
                 idsOf(TagOrder.sorted(mixed)));
     }
 
@@ -105,13 +106,13 @@ public class TagOrderTest {
         assertEquals(Arrays.asList("first", "second", "just-imported"), idsOf(TagOrder.sorted(list)));
     }
 
-    /** And several new ones keep the accessories-first rule among themselves. */
+    /** And several new ones keep the devices-first rule among themselves. */
     @Test
     public void severalNewTagsFallInBehindInTheDefaultOrder() {
         final List<BeaconInformation> list = Arrays.asList(
                 device("new-ipad"), at(accessory("arranged"), 5), accessory("new-tag"));
 
-        assertEquals(Arrays.asList("arranged", "new-tag", "new-ipad"), idsOf(TagOrder.sorted(list)));
+        assertEquals(Arrays.asList("arranged", "new-ipad", "new-tag"), idsOf(TagOrder.sorted(list)));
     }
 
     // --- what a drag means ---------------------------------------------------------------------
