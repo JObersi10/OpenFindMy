@@ -130,6 +130,45 @@ account the user is signed into. A device's live position lives in the owner's i
 and isn't derivable from exported key material at all, so an exported `.zip` can never carry a
 usable device — only tags and accessories can be handed to someone else that way, same as today.
 
+**The round-2 probe (the three extra headers above) never ran, and right now it can't — not
+because of anything in this fork.** On 2026-12-25, a *fresh* sign-in on this fork's new
+`applicationId` (`dev.openfindmy.app.debug`, no prior session) failed on two different physical
+phones with the same error, every attempt, confirmed with the real account and Bitwarden-filled
+credentials:
+
+```
+findmy.errors.GrandSlamRefusedError: Email verification failed (ec=-20970): Your account
+information was entered incorrectly.
+```
+
+This happens at the GSA `init` step — before the password is even sent (confirmed by reading
+`_gsa_authenticate` in the pinned FindMy.py: `init` carries only the username and a blank-password
+SRP placeholder). So it cannot be a typo'd password. Ruled out before concluding it was Apple's
+side, not this app's:
+
+- **The GSA edge itself is healthy for this app's exact headers.** `scripts/check_gsa_edge.py`
+  passes every probe, and a direct `curl` with the emulated Mac's exact
+  `X-MMe-Client-Info` (`<MacBookPro13,2> <Mac OS X;13.1;22C65> <com.apple.AuthKit/1
+  (com.apple.akd/1.0)>`) gets a normal `401` — a real GSA response, not the `503`/html an
+  edge-level block returns (rule 18's shape). So this isn't a repeat of the November client-info
+  rejections.
+- **It is a known, currently-open, upstream break — not specific to this fork, this account, or
+  Android at all.** [malmeloo/FindMy.py#286](https://github.com/malmeloo/FindMy.py/issues/286)
+  (opened 2026-11-25, still open, no fix landed): since ~2026-11-20, *any fresh* sign-in fails —
+  local Android provisioning with `-29003` ("possible environment mismatch"), and even a
+  **real Mac-based remote Anisette server** fails at the exact same GSA `init` step with the exact
+  same "Email verification failed" message, on a brand-new account, before any password check.
+  The issue's own conclusion: *"there is currently no working path to a new login with FindMy
+  0.10.2."* An **existing, already-signed-in session is unaffected** — which lines up with why
+  this only showed up now: this fork's `applicationId` rename (rule 11 territory) makes every
+  install's first sign-in a *fresh* one, with no old session to fall back on.
+
+**So the round-2 probe is blocked on Apple fixing #286, not on anything to change here.** Nothing
+to do but watch that issue (and `SideStore/SideStore#1745`, cross-linked from it, tracking the
+same break independently). Re-run `fmipProbe` once a sign-in actually reaches `LOGGED_IN` again —
+either because #286 is fixed, or by testing against a phone that already has an old, pre-rename
+session (none of this session's test devices did).
+
 ### Google Find Hub — 🧪 experimental, present upstream
 
 Already in the tree (`gradle` module for Find Hub routing, settings screen, HTTP client).
