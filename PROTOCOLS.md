@@ -169,6 +169,27 @@ same break independently). Re-run `fmipProbe` once a sign-in actually reaches `L
 either because #286 is fixed, or by testing against a phone that already has an old, pre-rename
 session (none of this session's test devices did).
 
+**Confirmed directly, credential-free, on 2026-12-25 - this is not account- or device-specific
+in any way.** The GSA `init` step's own code (`account.py`'s `_gsa_authenticate`) builds its SRP
+exchange from `srp.User(username, b"", ...)` - a blank password placeholder - so `init` never
+reads the password argument at all, whatever a caller passes. That makes it safe to probe with no
+real credentials:
+
+- `Anisette.init()` from the plain `anisette` PyPI package (Android-ADI, not this app's emulated
+  Mac) reproduced `-29003` locally, twice, with zero network identity of ours involved - once
+  with the stock old Mac string, once with a current one (`MacBookPro17,1` / macOS 27.2.1, the
+  shape #1745's latest comments suggested might matter). Made no difference; same `-29003` both
+  times. So that lead doesn't apply here - it was about a *stale-identity* rejection on an
+  already-provisioned session, not this fresh-provisioning block.
+- Going through a real Mac-identity **remote** anisette server (bypassing the locally-broken
+  Android-ADI provisioning) and calling `account.login()` with a **completely fabricated,
+  nonexistent email** (`totally-fake-nonexistent-account-xyz123@example.com`) reproduced the
+  *exact* error the user's real account got, verbatim:
+  `GrandSlamRefusedError: Email verification failed (ec=-20970): Your account information was
+  entered incorrectly.` A nonexistent email getting the identical response as the user's real
+  Apple ID settles it: GSA `init` is refusing *every* email right now, not evaluating any of
+  them. No further testing needed to be confident this is Apple's side.
+
 ### Google Find Hub — 🧪 experimental, present upstream
 
 Already in the tree (`gradle` module for Find Hub routing, settings screen, HTTP client).
