@@ -51,7 +51,7 @@ import dev.wander.android.opentagviewer.update.UpdateSettings;
 public class AppUpdatesSettingTest {
 
     private static final String PAGE =
-            "https://github.com/parawanderer/OpenTagViewer/releases/tag/android-app-v99.0.0";
+            "https://github.com/JObersi10/OpenFindMy/releases/tag/android-app-v99.0.0";
 
     private final Context context = getInstrumentation().getTargetContext();
     private ActivityScenario<SettingsActivity> scenario;

@@ -3,7 +3,7 @@ env:
   # The name of the main module repository
   main_project_module: app
   # The name of the App
-  app_name: OpenTagViewer
+  app_name: OpenFindMy
 
 on:
   push:
@@ -194,6 +194,8 @@ jobs:
   build:
     environment: 'Android Build'
     runs-on: ubuntu-latest
+    outputs:
+      debug_artifact_name: ${{ steps.names.outputs.debug_artifact_name }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -204,6 +206,12 @@ jobs:
       # Set Repository Name As Env Variable
       - name: Set repository name as env variable
         run: echo "repository_name=$(echo '${{ github.repository }}' | awk -F '/' '{print $2}')" >> $GITHUB_ENV
+
+      # Worked out here, as a job output, so the `publish-dev-build` job below can download
+      # exactly this artifact without recomputing the date or the repository name itself.
+      - name: Name the debug artifact
+        id: names
+        run: echo "debug_artifact_name=$date_today - $app_name - $repository_name - APK(s) debug generated" >> "$GITHUB_OUTPUT"
 
       - name: Set Up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -293,3 +301,56 @@ jobs:
           name: room-schemas
           path: ${{ env.main_project_module }}/schemas/
           if-no-files-found: warn
+
+  # A rolling "dev build" pre-release: the latest main, rebuilt and reattached to the same
+  # tag every time, so there's always exactly one place to grab a current build without
+  # waiting for (or bumping) a tagged release.
+  #
+  # Deliberately not for pull_request: a fork's PR runs `build` and `instrumented-tests` like
+  # any push, but it does not get a `contents: write` token, and this job is skipped for it
+  # entirely rather than relying on that alone - the APK a PR produces is reachable from the
+  # `build` job's own "Upload APK Debug" artifact instead.
+  #
+  # Unsigned, same as every other debug build here - nothing about this job changes that.
+  publish-dev-build:
+    name: Publish dev pre-release (findmy-debug.apk)
+    needs: [ build, instrumented-tests ]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download the debug APK
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.build.outputs.debug_artifact_name }}
+          path: debug-apk
+
+      # AGP names its own output app-debug.apk; this is the only place that name is chosen,
+      # so the release asset is always called the same thing regardless of what AGP calls it.
+      - name: Name it findmy-debug.apk
+        run: |
+          set -euo pipefail
+          src=$(find debug-apk -maxdepth 1 -name '*.apk' | head -n1)
+          test -n "$src"
+          cp "$src" findmy-debug.apk
+
+      # The tag is deleted and recreated every run rather than edited in place: `gh release
+      # edit --target` does not move an existing tag's commit, so without this the release
+      # would keep pointing at whichever commit first created it. --cleanup-tag removes the
+      # git tag along with the release so the next `create` is free to point it at HEAD.
+      - name: Publish the rolling dev-build pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: dev-build
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+          fi
+          gh release create "$TAG" findmy-debug.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "${{ github.sha }}" \
+            --prerelease \
+            --title "$app_name dev build" \
+            --notes "Automatically rebuilt from the latest main (${{ github.sha }}). Unsigned debug build, not a tagged release - may be unstable, and installing it over a release build will fail (different signing key)."

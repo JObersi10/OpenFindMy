@@ -50,7 +50,7 @@ UID = "9E1D0C4B-77A2-4E3F-8D51-2B6A0F9C3D74"
 DEVID = "1A2B3C4D-5E6F-4071-8293-A4B5C6D7E8F9"
 
 
-DRAWN_SERIAL = "0PENTAGVK7QX"
+DRAWN_SERIAL = "OPENFINDK7QX"
 """
 A serial only the generator could have produced, standing in for a real install's.
 
@@ -122,7 +122,7 @@ class TestTheSerialThisInstallPresents:
         register a second device beside the row the user already has.
         """
         assert identity.appSerial(Bridge(serial=identity.LEGACY_SERIAL)) == identity.LEGACY_SERIAL
-        assert identity.LEGACY_SERIAL == "0PENTAGVIEWR"
+        assert identity.LEGACY_SERIAL == "OPENFINDIEWR"
 
     def test_the_legacy_value_is_the_shape_apple_accepts(self):
         assert len(identity.LEGACY_SERIAL) == 12
@@ -132,7 +132,7 @@ class TestTheSerialThisInstallPresents:
     def test_it_is_not_the_exporters(self):
         # Two installs, two entries, each removable without breaking the other.
         assert identity.appSerial(Bridge()) != "0PENTAGXPORT"
-        assert identity.appSerial(Bridge())[:5] == "0PENT"
+        assert identity.appSerial(Bridge())[:5] == "OPENF"
 
     def test_a_bridge_that_cannot_answer_falls_back_rather_than_failing_the_login(self):
         class Broken(Bridge):

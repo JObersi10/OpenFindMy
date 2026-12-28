@@ -2671,9 +2671,21 @@ public class MapsActivity extends AppCompatActivity implements IMapProvider.OnMa
                     beacon.getEmoji(),
                     MarkerPalette.fill(this));
         } else {
+            // BeaconIcon.forBeacon() already draws the right shape per device elsewhere - the
+            // device list and the device screen. This marker was still hardcoded to
+            // R.drawable.apple regardless of what the beacon actually was, so a Mac or an iPad
+            // drew the same plain Apple-logo pin on the map while the very same row correctly
+            // showed a laptop or a tablet icon everywhere else.
+            //
+            // Not used for a third-party accessory's own R.drawable.findmy_accessory icon: that
+            // drawable carries its own colours rather than a single tintable path (see
+            // BeaconIcon.tintFor), and makeMarker always applies iconColor as a tint, so drawing
+            // it here would flatten it to a solid blob. Apple's logo stays the fallback for
+            // those, same as before.
+            final int beaconIcon = BeaconIcon.forBeacon(beacon);
             iconBitmap = VectorImageGeneratorUtil.makeMarker(
                     getResources(),
-                    R.drawable.apple,
+                    beaconIcon == R.drawable.findmy_accessory ? R.drawable.apple : beaconIcon,
                     MarkerPalette.fill(this),
                     MarkerPalette.icon(this)
             );
@@ -2838,8 +2850,16 @@ public class MapsActivity extends AppCompatActivity implements IMapProvider.OnMa
             // permission would be a worse experience than not showing it. Re-applied on every
             // redraw rather than once, so a permission grant or revocation while the screen is
             // open is reflected without needing anything else to notice.
+            //
+            // Also hidden for the owner's own devices. AccessorySoundTrigger speaks the Find My
+            // *accessory* sound-trigger protocol (DULT's Sound_Start over BLE), which is what an
+            // AirTag or a third-party tag implements - not what a real iPhone, iPad or Mac
+            // answers to. Owner-connected tag playback (issue #201, docs/owner-connected-tags.md)
+            // is explicitly unsolved, so showing Ring here would spin "Searching nearby over
+            // Bluetooth..." forever with no chance of succeeding, which is worse than not
+            // offering it at all.
             final View ringButtonContainer = v.findViewById(R.id.device_ring_button_container);
-            ringButtonContainer.setVisibility(canRing ? VISIBLE : GONE);
+            ringButtonContainer.setVisibility(canRing && !beacon.isOwnDevice() ? VISIBLE : GONE);
 
             // the title
             TextView deviceNameView = v.findViewById(R.id.device_name);

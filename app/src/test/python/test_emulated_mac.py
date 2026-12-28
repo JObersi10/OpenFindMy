@@ -65,14 +65,14 @@ class TestWhatCloudKitIsToldTheDeviceIs:
         assert icloud_bridge._forCloudKit(account) is account
 
     def test_a_mac_device_id_gets_a_uuid_and_everything_else_is_the_accounts(self) -> None:
-        account = SimpleNamespace(device_uuid=MAC_DEVICE_ID, serial="0PENTAGVTEST")
+        account = SimpleNamespace(device_uuid=MAC_DEVICE_ID, serial="OPENFINDTEST")
 
         view = icloud_bridge._forCloudKit(account)
 
         # What the CloudKit client does with it, and what failed before.
         uuid.UUID(view.device_uuid)
         assert view.device_uuid == view.device_uuid.upper()
-        assert view.serial == "0PENTAGVTEST"
+        assert view.serial == "OPENFINDTEST"
 
     def test_it_is_the_same_whichever_anisette_the_session_restored_onto(self) -> None:
         """A Mac session on its own Mac, and the same session fallen back to a remote server."""

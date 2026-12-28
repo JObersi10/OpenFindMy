@@ -1,5 +1,6 @@
 *.iml
 .gradle
+/HANDOFF.md
 /local.properties
 /.idea/caches
 /.idea/libraries

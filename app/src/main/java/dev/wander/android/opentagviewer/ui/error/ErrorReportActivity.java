@@ -137,7 +137,7 @@ public class ErrorReportActivity extends AppCompatActivity {
         }
 
         this.<TextView>findViewById(R.id.error_report_build).setText(
-                "OpenTagViewer app " + LogCollectorUtil.describeBuild(
+                "OpenFindMy app " + LogCollectorUtil.describeBuild(
                         BuildConfig.VERSION_NAME, BuildConfig.BUILD_COMMIT));
 
         this.<TextView>findViewById(R.id.error_report_cause)
@@ -273,7 +273,7 @@ public class ErrorReportActivity extends AppCompatActivity {
             return;
         }
 
-        clipboard.setPrimaryClip(ClipData.newPlainText("OpenTagViewer log", this.log.getText()));
+        clipboard.setPrimaryClip(ClipData.newPlainText("OpenFindMy log", this.log.getText()));
 
         // **Android 13 shows its own confirmation, and a toast on top of it reads as a bug.**
         // Below that there is nothing at all, and silence after a tap is indistinguishable from

@@ -3,7 +3,7 @@ env:
   # The name of the main module repository
   main_project_module: app
   # The name of the App
-  app_name: OpenTagViewer
+  app_name: OpenFindMy
   ALIAS: upload
 
 on:
@@ -193,11 +193,15 @@ jobs:
     env:
       APP_VERSION: ${{ needs.build.outputs.app_version }}
 
-      # The certificate every release so far has been signed with (1.2.0 and before). Checked after
-      # signing, because an APK signed by any other key will not install over an existing one, and
-      # the person who finds that out is a user being told to uninstall, which destroys their
-      # imported tags and history. Only change this if the release key is deliberately rotated.
-      EXPECTED_SIGNER_SHA256: e85e6f91cb4b58102ef7476e7193e7fae25cfb46c9f0425d8aced117a12ecf92
+      # This fork's own key, generated fresh for OpenFindMy - deliberately not upstream's
+      # e85e6f9...ecf92 OpenTagViewer signer, since the two are different app identities from
+      # here on (applicationId changed to dev.openfindmy.app) and were never meant to upgrade
+      # into one another. Checked after signing, because an APK signed by any other key will
+      # not install over an existing one, and the person who finds that out is a user being
+      # told to uninstall, which destroys their imported tags and history. Only change this if
+      # this fork's own release key is deliberately rotated - and only once SIGNING_KEY,
+      # KEY_STORE_PASSWORD and KEY_PASSWORD are set to the new key's own secrets to match.
+      EXPECTED_SIGNER_SHA256: 0e3b2a8917d53078e02547ee0ef969a83dec04d7c9d3adb0b29c16c59f597713
 
     steps:
       - name: Download the unsigned release APK

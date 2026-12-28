@@ -32,8 +32,9 @@ public final class TagVisibility {
      * a change to both.
      *
      * @param showAppleDevices whether the owner's own iPhones, iPads and Macs are included.
-     *                         Off by default - see {@link BeaconInformation#isOwnDevice()} for
-     *                         what counts as one, and why an unclassifiable tag counts as an
+     *                         On by default in this fork (OpenFindMy is built around devices,
+     *                         not tags) - see {@link BeaconInformation#isOwnDevice()} for what
+     *                         counts as one, and why an unclassifiable tag counts as an
      *                         accessory rather than a device.
      */
     public static List<BeaconInformation> visible(

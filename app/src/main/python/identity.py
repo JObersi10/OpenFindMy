@@ -39,13 +39,12 @@ part the library - a MacBook Pro 18,3 on macOS 13.1, a release that does not exi
 first turns that into a visible fallback instead of an invisible hybrid.
 """
 
-LEGACY_SERIAL = "0PENTAGVIEWR"
+LEGACY_SERIAL = "OPENFINDIEWR"
 """
 The serial every install presented before this was drawn per install.
 
 Twelve uppercase alphanumeric characters, which is the shape Apple accepts, and deliberately
-implausible as real hardware so nothing mistakes it for a Mac. It shares its prefix with the
-exporter's `0PENTAGXPORT` so a user seeing both recognises them as the same project.
+implausible as real hardware so nothing mistakes it for a Mac.
 
 Without a serial at all a session presents FindMy.py's default, `0FINDMYPY001` - which names the
 library rather than the program, in the one place the user ever looks. So this is the fallback
@@ -86,7 +85,7 @@ distinct from `0PENTAGXPORT`: two programs, two devices, deliberately.
 # so for the installed base it does not work, and getting it to work means those users signing
 # in again. Not worth a re-login for a label.
 #
-# The serial carries the recognisability on its own: an entry reading `0PENTAGV...` is
+# The serial carries the recognisability on its own: an entry reading `OPENFIND...` is
 # identifiable as software the user installed, which is the thing that stops them removing it.
 # The row is still titled after the claimed model, and that is accepted.
 

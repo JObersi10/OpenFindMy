@@ -29,12 +29,13 @@ import dev.wander.android.opentagviewer.data.model.BeaconInformation;
  * moved tag's position would send a single dragged row to the top of a list of unarranged ones,
  * which is not what dragging one row to the bottom is asking for.
  *
- * <p><b>An unarranged tag falls in behind, accessories first.</b> This is the order somebody gets
- * before they have ever touched anything, and after importing something new into a list they had
- * already arranged. Accessories lead because they are the ones the app can actually keep up to
- * date; the owner's own devices are only findable through the crowd-sourced network here, so they
- * update rarely and arbitrarily and are the least useful rows on the screen. Most people will
- * never see one - they are hidden entirely unless the setting is on, see {@link TagVisibility}.
+ * <p><b>An unarranged tag falls in behind, the owner's own devices first.</b> This is the
+ * order somebody gets before they have ever touched anything, and after importing something new
+ * into a list they had already arranged. Devices lead because this fork is built around them -
+ * see {@link TagVisibility}, which now shows them by default rather than hiding them. The
+ * crowd-sourced beacon path still updates a device rarely and arbitrarily compared to a tag,
+ * which is exactly why it belongs at the top where it is seen rather than at the bottom where it
+ * would be missed: a row that rarely refreshes is more useful first than last.
  *
  * <p><b>Ties keep the order they arrived in</b>, which is the database's, so nothing shuffles
  * between launches for no reason.
@@ -48,9 +49,10 @@ public final class TagOrder {
     private static final int ARRANGED = 0;
     private static final int UNARRANGED = 1;
 
-    /** Within the unarranged half: what the app can keep up to date, then what it cannot. */
-    private static final int ACCESSORY = 0;
-    private static final int OWN_DEVICE = 1;
+    /** Within the unarranged half: the owner's own devices, the point of this fork, then
+     *  accessories. */
+    private static final int OWN_DEVICE = 0;
+    private static final int ACCESSORY = 1;
 
     /**
      * The tags in the order they should be shown.

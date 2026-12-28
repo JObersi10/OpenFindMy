@@ -1,7 +1,10 @@
+> [!IMPORTANT]
+> **This is OpenFindMy, a fork of [OpenTagViewer](https://github.com/wanderdev0/OpenTagViewer).** Upstream is built around *tags* (AirTags and other Find My accessories); this fork re-centers the app on *devices* — your own iPhones, iPads, Macs, Apple Watches and AirPods — plus other "Find My"-style networks (Google Find Hub today, with Samsung Find, Tile and others tracked in [PROTOCOLS.md](./PROTOCOLS.md)). Tag tracking stays fully supported as a secondary feature, exactly as upstream built it. See [PROTOCOLS.md](./PROTOCOLS.md) for what's implemented, what's experimental, and what else could be added.
+
 ![opentagviewer_banner](https://github.com/user-attachments/assets/f26dfbc3-92d7-4af0-950f-e9446c7fb6b9)
 
 <h1>
-   <img src="./opentagviewer_icon_xs.png"/> OpenTagViewer
+   <img src="./opentagviewer_icon_xs.png"/> OpenFindMy
 </h1>
 
 [![Android build & tests](https://github.com/parawanderer/OpenTagViewer/actions/workflows/build-debug.yml/badge.svg?branch=main)](https://github.com/parawanderer/OpenTagViewer/actions/workflows/build-debug.yml)

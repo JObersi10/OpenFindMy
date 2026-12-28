@@ -230,7 +230,7 @@ def uninstall() -> None:
     theClient = None
 
 
-SESSION_SERIAL = "0PENTAGVK7QX"
+SESSION_SERIAL = "OPENFINDK7QX"
 """The serial the fake session presents. Drawable, and deliberately not `LEGACY_SERIAL`."""
 
 

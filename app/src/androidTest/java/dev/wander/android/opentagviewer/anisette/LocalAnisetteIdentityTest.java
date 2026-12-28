@@ -286,7 +286,7 @@ public class LocalAnisetteIdentityTest {
      * An install from before serials were drawn keeps the one it has been presenting.
      *
      * <p>Same shape as the hardware profile, and the same reason: three keys and no serial can
-     * only be an install that has been telling Apple {@code 0PENTAGVIEWR} for its whole life.
+     * only be an install that has been telling Apple {@code OPENFINDIEWR} for its whole life.
      * Drawing it a new one now registers a <i>second</i> device beside the row the user already
      * recognises, and may cost them a sign-in - to change a label.
      */
@@ -333,9 +333,9 @@ public class LocalAnisetteIdentityTest {
     public void astoredSerialIsWhatGoesToApple() {
         writeTheOldShape();
         assertTrue(this.preferences.edit()
-                .putString(LocalAnisette.KEY_SERIAL, "0PENTAGVK7QX").commit());
+                .putString(LocalAnisette.KEY_SERIAL, "OPENFINDK7QX").commit());
 
-        assertEquals("0PENTAGVK7QX", subject().serial());
+        assertEquals("OPENFINDK7QX", subject().serial());
     }
 
     /**

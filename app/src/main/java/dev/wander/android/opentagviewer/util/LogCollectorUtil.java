@@ -178,7 +178,7 @@ public class LogCollectorUtil {
      */
     public static String getLastLogsWithHeader(
             final String appVersion, final String buildCommit, final String importedVia) {
-        final String what = "OpenTagViewer app " + describeBuild(appVersion, buildCommit)
+        final String what = "OpenFindMy app " + describeBuild(appVersion, buildCommit)
                 + " | tags imported from: "
                 + (importedVia == null ? "nothing - no bundle imported" : importedVia);
 

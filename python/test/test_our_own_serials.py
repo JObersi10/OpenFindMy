@@ -22,13 +22,13 @@ from exporter.identity import (
     written_by_opentagviewer,
 )
 
-LEGACY_APP_SERIAL = "0PENTAGVIEWR"
+LEGACY_APP_SERIAL = "OPENFINDIEWR"
 """What the app presented before serials were drawn. Named here so the test reads as evidence."""
 
 
 class TestOurOwnRecordsAreRecognised:
     @pytest.mark.parametrize("serial", [
-        "0PENTAGVQ4WM",   # the app, drawn
+        "OPENFINDQ4WM",   # the app, drawn
         "0PENTAGXR7KD",   # this program, drawn
         LEGACY_APP_SERIAL,
         EXPORTER_SERIAL,
@@ -54,11 +54,11 @@ class TestRealHardwareIsLeftAlone:
     @pytest.mark.parametrize("serial", [
         "F2LX9Q4RNB",      # an actual-shaped Apple serial
         "C02XK1ABCDEF",
-        "0PENTAG",         # short of either prefix
-        "0PENTAHV1234",    # one letter off
-        "PENTAGV1234",     # missing the leading zero
-        "X0PENTAGV123",    # ours, but not at the start
-        "0pentagv1234",    # lowercase: Apple serials are uppercase, so this is not one of ours
+        "OPENFIN",         # short of either prefix
+        "OPENFIHD1234",    # one letter off
+        "PENFIND1234",     # missing the leading letter
+        "XOPENFIND123",    # ours, but not at the start
+        "openfind1234",    # lowercase: Apple serials are uppercase, so this is not one of ours
         "",
     ])
     def test_a_serial_that_is_not_ours_is_not_claimed(self, serial: str) -> None:
@@ -71,7 +71,7 @@ class TestRecordsThatSayNothing:
     serial, build or bottle id at all. So the absent cases are ordinary, not defensive padding.
     """
 
-    @pytest.mark.parametrize("value", [None, 12345, b"0PENTAGV1234", ["0PENTAGV1234"]])
+    @pytest.mark.parametrize("value", [None, 12345, b"OPENFINDV1234", ["OPENFINDV1234"]])
     def test_anything_that_is_not_a_string_is_not_ours(self, value: object) -> None:
         # Kept rather than dropped: hiding a record because a field was missing would hide real
         # hardware on the strength of nothing at all.

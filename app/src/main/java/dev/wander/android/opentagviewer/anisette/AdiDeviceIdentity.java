@@ -76,11 +76,10 @@ public final class AdiDeviceIdentity {
      * The eight characters every serial this app presents begins with.
      *
      * <p>Recognisability lives in the prefix rather than in the whole string. An entry reading
-     * {@code 0PENTAGV} followed by anything is identifiably this app, which is what stops
-     * somebody pressing <i>Remove from Account</i> on it - and it sorts next to the desktop
-     * exporter's {@code 0PENTAGX...}, so the two read as one project.
+     * {@code OPENFIND} followed by anything is identifiably this app, which is what stops
+     * somebody pressing <i>Remove from Account</i> on it.
      */
-    public static final String SERIAL_PREFIX = "0PENTAGV";
+    public static final String SERIAL_PREFIX = "OPENFIND";
 
     /**
      * What the four characters after the prefix are drawn from.
@@ -104,7 +103,8 @@ public final class AdiDeviceIdentity {
      *
      * <p>It shares the prefix with a drawn serial but is not one and cannot be: {@code IEWR}
      * contains an {@code I}, which {@link #SERIAL_ALPHABET} leaves out. So a serial with an
-     * {@code I} in it is, by construction, an install from before this change.
+     * {@code I} in it is, by construction, an install from before this change (or, in this fork,
+     * from before the rebrand from {@code 0PENTAGV...} to {@code OPENFIND...}).
      *
      * <p><b>Why this stopped being the only one.</b> It was a constant, so every install of this
      * app anywhere presented Apple the same serial while presenting a <i>different</i> machine
@@ -119,7 +119,7 @@ public final class AdiDeviceIdentity {
      * refused identically, and a QEMU macOS VM signs in with a fabricated {@code C02...} serial
      * that is not even unique across installs. Apple does not appear to look at it at all.
      */
-    public static final String LEGACY_SERIAL = "0PENTAGVIEWR";
+    public static final String LEGACY_SERIAL = "OPENFINDIEWR";
 
     public static AdiDeviceIdentity generate() {
         final SecureRandom random = new SecureRandom();
@@ -242,7 +242,7 @@ public final class AdiDeviceIdentity {
          * eligible as a second factor: that is decided by the push token, which FindMy.py has no
          * parameter for and never sends, and an iPhone-shaped entry still reports "This device
          * cannot be used to receive Apple Account verification codes". And it arrives together
-         * with a {@code 0PENTAGV} serial, which is what keeps it recognisable - an iPhone
+         * with a {@code OPENFIND} serial, which is what keeps it recognisable - an iPhone
          * claim on its own, unnamed and unserialled, would be worse than the Mac it replaces.
          */
         IPHONE(
