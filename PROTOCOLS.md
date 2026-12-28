@@ -235,6 +235,45 @@ replaced a plain Android-ADI approach in the first place - this update doesn't r
 decision, it just narrows exactly where the current, separate `-20970` block sits: specifically
 at the Mac-identity GSA `init` step, not GSA as a whole.
 
+**Update, 2026-12-28 (later) — checked this fork's own emulated-Mac identity code for a
+mismatch bug of its own, found none, but found the identity was never actually confirmed to
+work.** Prompted by [Dadoum/anisette-v3-server#61](https://github.com/Dadoum/anisette-v3-server/issues/61):
+that project pairs Android CoreADI underneath with Mac-claiming headers on top (the maintainer's
+own words: "we generate it using the Android CoreADI code, so they want us to say that we are an
+Android device, but Android device can't access to grandslam") — a real identity/header
+mismatch, distinct from our `-20970`, that gets its own error, `-80045`.
+
+Traced our own six-field identity end to end looking for the same class of bug: `identity.py`'s
+`hardwareProfile()`/`deviceIdsJson()` read the device identity from Java as one source
+specifically to avoid this; `EmulatedMacAnisette.hardwareProfileJson()` delegates to
+`MacIdentity.hardwareJson()`, a single set of compile-time constants used identically at both
+provisioning and login. No stale value, no cross-language disagreement - this isn't that bug.
+
+But `MacIdentity.java`'s own doc comment says something that matters more than it looked like at
+the time it was written:
+
+> "That Apple then issues `searchPartyToken` to it as it did to the `macOS` spelling **has not
+> been seen yet**."
+
+This fork's emulated-Mac identity - `MacBookPro13,2` / `macOS 13.1` / build `22C65`, copied from
+[sacca97/os-findmy-e](https://github.com/sacca97/os-findmy-e)'s reference values, with only the
+OS-name spelling patched `macOS` → `Mac OS X` to dodge the 2026-11-20 edge block (rule 18) - was
+**never confirmed end-to-end**, before today, to actually receive a real login. The respelling
+was verified only against the edge-level `503` (a plain `curl` gets `401`, not `503`). Whether
+Apple still hands a token to that *exact* respelled configuration was genuinely open, by the
+code's own words, not assumed safe.
+
+Today's real sign-in attempt is the first real test of that open question, and it answers it:
+not right now. That lines up with, rather than contradicts, the `-20970`/`-22410`/`-29003`
+cluster every other Mac-identity-claiming tool is independently hitting this month - so this
+reads as the same external block landing on our specific configuration, not a mismatch bug of
+our own. **One thing this doesn't explain:** `anisette-v3-server#61` treats `-20970` as the
+*normal* "no such account" answer for a genuinely correctly-matched identity, on a made-up test
+account - but this fork's `-20970` came from a real, Bitwarden-confirmed account. Either Apple's
+current Mac-identity trouble produces that same "account not found"-shaped error for real
+accounts too right now, or there is still something account- or identity-specific here that
+hasn't been isolated. Left open rather than papered over.
+
 ### Google Find Hub — 🧪 experimental, present upstream
 
 Already in the tree (`gradle` module for Find Hub routing, settings screen, HTTP client).
