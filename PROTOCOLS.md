@@ -190,6 +190,51 @@ real credentials:
   Apple ID settles it: GSA `init` is refusing *every* email right now, not evaluating any of
   them. No further testing needed to be confident this is Apple's side.
 
+**Update, 2026-12-28 — the block is narrower than "every email": it's specific to a
+Mac/iPhone-claiming machine identity, not GSA broadly.** Evidence from two independent angles,
+same day:
+
+- **A live, real-account GSA login succeeded today, using an Android-shaped identity.** Via
+  [SyngUp/Hiro](https://github.com/SyngUp/Hiro) (an unrelated Apple Music downloader, real Apple
+  ID + password + 2FA) run against the exact pinned command
+  (`hiro login --email ... --state ...`), with the account owner typing their own real
+  credentials into Hiro's own prompt directly, never into this fork's code or this agent. Result:
+  `Account sign-in: successful; session saved.` with a real masked `dsid`. Hiro's own code
+  confirms what it actually sent: `client.login(..., platform='android')` /
+  `protocol='android_amp'`, through a **from-scratch pure-Python reimplementation** of the
+  Android Apple Music app's device-key/OTP derivation (`hiro/auth/adi_core.py`,
+  `adi_device.py`) — not Apple's real native ADI library under emulation (the `anisette` PyPI
+  package's route, which is what reproduced `-29003` above). So: GSA `init`/`complete` is not
+  down for everyone right now — it accepted a brand-new Android-shaped identity cleanly, the same
+  day a Mac-shaped one still gets `-20970`.
+- **`SideStore/SideStore#1745`** (cross-linked from #286, still open) got fresh activity this
+  week: on 2026-12-01, `DoonNadie` ran the same "does a current OS-version string help"
+  experiment this fork ran independently and got the same null result — still `-22410`, and
+  still **account-independent** (a nonexistent Apple ID gets the identical error) — for a
+  *local Android-ADI-via-real-library* setup that had been working until ~11-24. On 2026-12-22,
+  `nfrhnh` posted an unverified patch (current Mac identity string everywhere, including
+  on-device provisioning) with "real-device login verification is still pending" — no confirmed
+  fix anywhere in that thread as of 2026-12-24, the thread's last activity.
+
+Put together: GSA itself is up and accepting fresh sign-ins; the rejection is scoped to
+identities that claim to be a Mac (or presumably an iPhone — untested), whether that claim comes
+from Apple's own native ADI code under emulation or a remote Mac-identity Anisette server.
+Android-shaped identities — at least the kind Hiro's own reimplementation produces, which is not
+the same code path as the `anisette` PyPI package's Android-ADI-via-real-library route that
+*also* currently fails with `-29003` — go through fine.
+
+**This does not hand OpenFindMy a usable workaround, and it wasn't re-tested against FindMy.py
+specifically for that reason.** Switching this app's sign-in to an Android-shaped identity to
+dodge the block would trade one failure for a worse, silent one: per rule 21 and
+[malmeloo/FindMy.py#278](https://github.com/malmeloo/FindMy.py/issues/278) (closed, already
+confirmed, 29 comments) — since 2026-10-12, Apple hands the Find My `searchPartyToken` only to a
+sign-in whose Anisette machine was minted by a Mac or iPhone; an Android-minted one gets
+`mmeAuthToken` alone, so sign-in would succeed and then **every** location/report fetch would
+401 forever. That's the entire reason this fork's emulated-Mac CoreADI (`EmulatedMacAnisette`)
+replaced a plain Android-ADI approach in the first place - this update doesn't reopen that
+decision, it just narrows exactly where the current, separate `-20970` block sits: specifically
+at the Mac-identity GSA `init` step, not GSA as a whole.
+
 ### Google Find Hub — 🧪 experimental, present upstream
 
 Already in the tree (`gradle` module for Find Hub routing, settings screen, HTTP client).
